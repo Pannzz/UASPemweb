@@ -660,7 +660,7 @@
             }else{
                 diskon += 0;
             }
-            let jumlahFasilitas = TicketLocker + TiketBan + TiketMakan + TiketGazebo;
+            let jumlahFasilitas = TiketLocker + TiketBan + TiketMakan + TiketGazebo;
             let TotalHargaFasilitas = (TiketLocker * daftarHarga[3].harga) + (TiketBan * daftarHarga[4].harga) + (TiketMakan * daftarHarga[5].harga) + (TiketGazebo * daftarHarga[6].harga);
             if(kodePromo === "WATER10") {
                 diskonKode = persen[4].persen;
@@ -744,18 +744,18 @@
               qtyDewasa: TiketDewasa,
               qtyAnak: TiketAnak,
               qtyLansia: TiketLansia,
-              qtyLoker: TicketLocker,
-              hargaLoker: hargaLoker,
-              totalLoker: TicketLocker*hargaLoker,
+              qtyLoker: TiketLocker,
+              hargaLoker: daftarHarga[3].harga,
+              totalLoker: TiketLocker*daftarHarga[3].harga,
               qtyBan: TiketBan,
-              hargaBan: hargaBan,
-              totalBan: TiketBan*hargaBan,
+              hargaBan: daftarHarga[4].harga,
+              totalBan: TiketBan*daftarHarga[4].harga,
               qtyMakan: TiketMakan,
-              hargaMakan: hargaMakan,
-              totalMakan: TiketMakan*hargaMakan,
+              hargaMakan: daftarHarga[5].harga,
+              totalMakan: TiketMakan*daftarHarga[5].harga,
               qtyGazebo: TiketGazebo,
-              hargaGazebo: hargaGazebo,
-              totalGazebo: TiketGazebo*hargaGazebo,
+              hargaGazebo: daftarHarga[6].harga,
+              totalGazebo: TiketGazebo*daftarHarga[6].harga,
               totalTiket: totalTiket,
               totalHarga: totalHarga,
               totalFasilitas: jumlahFasilitas,
@@ -771,14 +771,12 @@
 
         function simpanTransaksi(){
           cekGantiHari();
-          totalPengunjungHariIni += dataSementara.totalTiket;
-          dataUtama.push(dataSementara);
-
           dataSementara.uangTunai = dataSementara.metode === "tunai" ? Number(document.getElementById("uangBayar").value) : dataSementara.hargaAkhir;
+          totalPengunjungHariIni += dataSementara.totalTiket;
+          dataUtama.push(dataSementara);         
 
           nomorUrut+=1;
           dataSementara = {};
-
           
           resetForm();
           document.getElementById("no_tiket").value = `WB-${String(nomorUrut).padStart(3, "0")}`;
