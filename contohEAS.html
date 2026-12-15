@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pemesanan Tiket Waterboom</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f0f4f8; margin: 0; padding: 20px; color: #333; }
+    .container { max-width: 1200px; margin: auto; }
+    h1 { text-align: center; color: #0056b3; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    h2 { margin-top: 0; color: #007bff; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; font-size: 1.2rem; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.9rem; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select {
+      width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.95rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .checkbox-group { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .checkbox-group input { width: auto; }
+    button {
+      background-color: #007bff; color: white; border: none; padding: 10px 15px;
+      border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.95rem; width: 100%; margin-top: 10px;
+    }
+    button:hover { background-color: #0056b3; }
+    button.btn-success { background-color: #28a745; }
+    button.btn-success:hover { background-color: #218838; }
+    button.btn-warning { background-color: #ffc107; color: #000; }
+    button.btn-danger { background-color: #dc3545; padding: 5px 10px; width: auto; margin-top: 0; font-size: 0.8rem; }
+    button.btn-info { background-color: #17a2b8; padding: 5px 10px; width: auto; margin-top: 0; font-size: 0.8rem; }
+    .rincian-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .rincian-table td { padding: 6px 0; border-bottom: 1px dashed #ddd; }
+    .rincian-table td:last-child { text-align: right; font-weight: 600; }
+    .total-row td { font-size: 1.15rem; color: #0056b3; border-top: 2px solid #333; border-bottom: none; padding-top: 10px; }
+    .info-kapasitas { background: #e2f0fb; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-weight: bold; color: #004085; }
+    .struk-box {
+      background: #fffdf5; border: 2px dashed #333; padding: 20px; font-family: 'Courier New', Courier, monospace;
+      display: none; margin-top: 20px;
+    }
+    .struk-header { text-align: center; border-bottom: 1px dashed #333; padding-bottom: 10px; margin-bottom: 10px; }
+    .struk-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.9rem; }
+    .struk-divider { border-top: 1px dashed #333; margin: 8px 0; }
+    table.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    table.data-table th, table.data-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    table.data-table th { background-color: #007bff; color: white; }
+    @media print {
+      body * { visibility: hidden; }
+      #areaStruk, #areaStruk * { visibility: visible; }
+      #areaStruk { position: absolute; left: 0; top: 0; width: 100%; border: none; }
+      .no-print { display: none !important; }
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Aplikasi Pemesanan & Pengelolaan Tiket Waterboom</h1>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Data Pengunjung & Pemesanan</h2>
+      
+      <div class="info-kapasitas" id="infoKapasitas">
+        Pilih tanggal kunjungan untuk melihat sisa kapasitas (Maksimal: 200/hari).
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Nama Pemesan</label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>Nomor Telepon</label>
+          <input type="tel" id="telepon" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
+          <label>Tanggal Kunjungan</label>
+          <input type="date" id="tanggal" onchange="cekKapasitasHarian()">
+        </div>
+        <div class="form-group">
+          <label>Status Keanggotaan</label>
+          <select id="member">
+            <option value="nonmember">Nonmember</option>
+            <option value="member">Member (Diskon +5%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="liburNasional">
+        <label for="liburNasional" style="margin:0;">Hari Libur Nasional (Mengikuti Harga Akhir Pekan)</label>
+      </div>
+
+      <h2 style="margin-top: 20px;">2. Jumlah Tiket</h2>
+      <div class="row-3">
+        <div class="form-group">
+          <label>Dewasa (65k / 80k)</label>
+          <input type="number" id="qtyDewasa" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>Anak-anak (45k / 55k)</label>
+          <input type="number" id="qtyAnak" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>Lansia (35k / 45k)</label>
+          <input type="number" id="qtyLansia" min="0" value="0">
+        </div>
+      </div>
+
+      <h2 style="margin-top: 20px;">3. Fasilitas Tambahan</h2>
+      <div class="row-2">
+        <div class="form-group">
+          <label>Sewa Loker (Rp10.000/unit)</label>
+          <input type="number" id="qtyLoker" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>Sewa Ban (Rp15.000/unit)</label>
+          <input type="number" id="qtyBan" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>Paket Makan (Rp25.000/paket)</label>
+          <input type="number" id="qtyMakan" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>Gazebo Keluarga (Rp100.000/unit)</label>
+          <input type="number" id="qtyGazebo" min="0" value="0">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 10px;">
+        <label>Kode Promo (WATER10 / FAMILY15)</label>
+        <input type="text" id="kodePromo" placeholder="Masukkan kode promo (opsional)" style="text-transform: uppercase;">
+      </div>
+
+      <button type="button" onclick="prosesPerhitungan()">Hitung Total Biaya</button>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>4. Rincian Perhitungan & Pembayaran</h2>
+        <table class="rincian-table">
+          <tr><td>Kategori Hari</td><td id="outKategoriHari">-</td></tr>
+          <tr><td>Total Tiket Dewasa (<span id="outJmlDewasa">0</span>)</td><td id="outHargaDewasa">Rp0</td></tr>
+          <tr><td>Total Tiket Anak-anak (<span id="outJmlAnak">0</span>)</td><td id="outHargaAnak">Rp0</td></tr>
+          <tr><td>Total Tiket Lansia (<span id="outJmlLansia">0</span>)</td><td id="outHargaLansia">Rp0</td></tr>
+          <tr><td><strong>Subtotal Harga Tiket</strong></td><td id="outTotalTiket">Rp0</td></tr>
+          <tr><td>Persentase Diskon (<span id="outKetDiskon">-</span>)</td><td id="outPersenDiskon">0%</td></tr>
+          <tr><td>Nominal Diskon</td><td id="outNominalDiskon">- Rp0</td></tr>
+          <tr><td>Harga Tiket Setelah Diskon</td><td id="outTiketSetelahDiskon">Rp0</td></tr>
+          <tr><td>Total Fasilitas Tambahan</td><td id="outTotalFasilitas">Rp0</td></tr>
+          <tr><td>Pajak (10%)</td><td id="outPajak">Rp0</td></tr>
+          <tr><td>Biaya Transaksi (<span id="outPersenAdminTrx">0%</span>)</td><td id="outBiayaTransaksi">Rp0</td></tr>
+          <tr><td>Biaya Administrasi</td><td id="outBiayaAdmin">Rp5.000</td></tr>
+          <tr class="total-row"><td>TOTAL PEMBAYARAN</td><td id="outTotalBayar">Rp0</td></tr>
+        </table>
+
+        <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 15px;">
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <select id="metodeBayar" onchange="ubahMetodeBayar()">
+              <option value="Tunai">Tunai (Biaya Transaksi 0%)</option>
+              <option value="QRIS">QRIS (Biaya Transaksi 0%)</option>
+              <option value="Kartu Debit">Kartu Debit (Biaya Transaksi 1%)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="grupUangTunai">
+            <label>Jumlah Uang Dibayarkan (Rp)</label>
+            <input type="number" id="uangBayar" min="0" value="0" oninput="hitungKembalian()">
+          </div>
+
+          <div class="form-group">
+            <label>Kembalian</label>
+            <input type="text" id="uangKembalian" readonly value="Rp0" style="background:#e9ecef; font-weight:bold;">
+          </div>
+
+          <button type="button" class="btn-success" onclick="prosesTransaksi()">Proses Pembayaran & Cetak Struk</button>
+        </div>
+      </div>
+
+      <div class="struk-box" id="areaStruk">
+        <div class="struk-header">
+          <h3 style="margin:0;">WATERBOOM CERIA</h3>
+          <small>Jl. Raya Wisata Air No. 99</small><br>
+          <small id="strukIdWaktu"></small>
+        </div>
+        <div class="struk-row"><span>Pemesan:</span><span id="strukNama"></span></div>
+        <div class="struk-row"><span>No. Telp:</span><span id="strukTelp"></span></div>
+        <div class="struk-row"><span>Tgl Kunjungan:</span><span id="strukTgl"></span></div>
+        <div class="struk-row"><span>Status / Promo:</span><span id="strukStatus"></span></div>
+        <div class="struk-divider"></div>
+        <div id="strukDetailItem"></div>
+        <div class="struk-divider"></div>
+        <div class="struk-row"><span>Subtotal Tiket:</span><span id="strukSubTiket"></span></div>
+        <div class="struk-row"><span>Diskon (<span id="strukPersenDiskon"></span>):</span><span id="strukDiskon"></span></div>
+        <div class="struk-row"><span>Fasilitas Tambahan:</span><span id="strukFasilitas"></span></div>
+        <div class="struk-row"><span>Pajak (10%):</span><span id="strukPajak"></span></div>
+        <div class="struk-row"><span>Biaya Transaksi:</span><span id="strukBiayaTrx"></span></div>
+        <div class="struk-row"><span>Biaya Admin:</span><span>Rp5.000</span></div>
+        <div class="struk-divider"></div>
+        <div class="struk-row" style="font-weight:bold; font-size:1.05rem;"><span>TOTAL BAYAR:</span><span id="strukTotal"></span></div>
+        <div class="struk-row"><span>Metode Bayar:</span><span id="strukMetode"></span></div>
+        <div class="struk-row"><span>Dibayar:</span><span id="strukDibayar"></span></div>
+        <div class="struk-row"><span>Kembalian:</span><span id="strukKembali"></span></div>
+        <div class="struk-divider"></div>
+        <div style="text-align:center; font-size:0.85rem;">Terima Kasih Atas Kunjungan Anda!</div>
+        <button type="button" class="btn-warning no-print" onclick="window.print()" style="margin-top:15px;">Cetak Struk (Print)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. Laporan Daftar Transaksi Harian (Optional Poin J)</h2>
+    <div class="row-2" style="max-width: 500px; margin-bottom: 10px;">
+      <div class="form-group">
+        <label>Filter Tanggal Kunjungan</label>
+        <input type="date" id="filterTanggal" onchange="renderTabelTransaksi()">
+      </div>
+      <div class="form-group" style="display:flex; align-items:flex-end;">
+        <button type="button" onclick="resetFilterTanggal()" style="margin-top:0;">Tampilkan Semua Transaksi</button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>ID Transaksi</th>
+            <th>Tgl Kunjungan</th>
+            <th>Nama Pemesan</th>
+            <th>Total Tiket</th>
+            <th>Metode</th>
+            <th>Total Bayar</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tabelTransaksiBody">
+          <tr><td colspan="8" style="text-align:center;">Belum ada data transaksi.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KAPASITAS_MAKSIMAL = 200;
+  let daftarTransaksi = [];
+  let kalkulasiSaatIni = null;
+
+  function formatRupiah(angka) {
+    return "Rp" + Math.round(angka).toLocaleString("id-ID");
+  }
+
+  function cekAkhirPekan(tanggalStr, isLiburNasional) {
+    if (isLiburNasional) return true;
+    if (!tanggalStr) return false;
+    const tanggal = new Date(tanggalStr + "T00:00:00");
+    const hari = tanggal.getDay();
+    return hari === 0 || hari === 6;
+  }
+
+  function hitungKapasitasTerpakai(tanggalStr) {
+    let terpakai = 0;
+    for (let i = 0; i < daftarTransaksi.length; i++) {
+      if (daftarTransaksi[i].tanggal === tanggalStr) {
+        terpakai += daftarTransaksi[i].totalTiket;
+      }
+    }
+    return terpakai;
+  }
+
+  function cekKapasitasHarian() {
+    const tanggal = document.getElementById("tanggal").value;
+    const infoEl = document.getElementById("infoKapasitas");
+    if (!tanggal) {
+      infoEl.innerText = "Pilih tanggal kunjungan untuk melihat sisa kapasitas (Maksimal: 200/hari).";
+      return KAPASITAS_MAKSIMAL;
+    }
+    const terpakai = hitungKapasitasTerpakai(tanggal);
+    const sisa = KAPASITAS_MAKSIMAL - terpakai;
+    infoEl.innerText = `Tanggal ${tanggal} | Terpakai: ${terpakai} tiket | Sisa Kapasitas: ${sisa} tiket`;
+    return sisa;
+  }
+
+  function hitungPersentaseDiskon(totalTiket, isMember, kodePromo) {
+    let diskonJumlah = 0;
+    if (totalTiket >= 20) {
+      diskonJumlah = 15;
+    } else if (totalTiket >= 10) {
+      diskonJumlah = 10;
+    } else if (totalTiket >= 5) {
+      diskonJumlah = 5;
+    }
+
+    let diskonMember = isMember ? 5 : 0;
+    let diskonPromo = 0;
+    let promoValid = false;
+
+    if (kodePromo === "WATER10") {
+      diskonPromo = 10;
+      promoValid = true;
+    } else if (kodePromo === "FAMILY15") {
+      if (totalTiket >= 5) {
+        diskonPromo = 15;
+        promoValid = true;
+      } else {
+        alert("Kode promo FAMILY15 membutuhkan pembelian minimal 5 tiket. Promo tidak diterapkan.");
+      }
+    } else if (kodePromo !== "") {
+      alert("Kode promo tidak valid!");
+    }
+
+    let totalDiskon = 0;
+    let keterangan = "";
+
+    if (promoValid) {
+      if (diskonPromo >= diskonMember) {
+        totalDiskon = diskonJumlah + diskonPromo;
+        keterangan = `Tiket ${diskonJumlah}% + Promo ${diskonPromo}%`;
+      } else {
+        totalDiskon = diskonJumlah + diskonMember;
+        keterangan = `Tiket ${diskonJumlah}% + Member ${diskonMember}%`;
+      }
+      if (totalDiskon > 25) totalDiskon = 25;
+    } else {
+      totalDiskon = diskonJumlah + diskonMember;
+      keterangan = `Tiket ${diskonJumlah}% + Member ${diskonMember}%`;
+      if (totalDiskon > 20) totalDiskon = 20;
+    }
+
+    return { persen: totalDiskon, keterangan: keterangan, promoValid: promoValid };
+  }
+
+  function validasiInputDasar() {
+    const nama = document.getElementById("nama").value.trim();
+    const telepon = document.getElementById("telepon").value.trim();
+    const tanggal = document.getElementById("tanggal").value;
+    const qtyDewasa = parseInt(document.getElementById("qtyDewasa").value) || 0;
+    const qtyAnak = parseInt(document.getElementById("qtyAnak").value) || 0;
+    const qtyLansia = parseInt(document.getElementById("qtyLansia").value) || 0;
+    const totalTiket = qtyDewasa + qtyAnak + qtyLansia;
+
+    if (!nama || !telepon || !tanggal) {
+      alert("Harap lengkapi Nama Pemesan, Nomor Telepon, dan Tanggal Kunjungan!");
+      return false;
+    }
+
+    if (totalTiket <= 0) {
+      alert("Jumlah tiket minimal harus 1!");
+      return false;
+    }
+
+    const sisaKapasitas = cekKapasitasHarian();
+    if (sisaKapasitas <= 0) {
+      alert("Pemesanan ditolak! Kapasitas pengunjung pada tanggal tersebut sudah penuh (0 tersisa).");
+      return false;
+    }
+
+    if (totalTiket > sisaKapasitas) {
+      alert(`Pemesanan ditolak! Kapasitas tersisa pada tanggal ${tanggal} hanya ${sisaKapasitas} tiket.`);
+      return false;
+    }
+
+    return true;
+  }
+
+  function prosesPerhitungan() {
+    if (!validasiInputDasar()) {
+      kalkulasiSaatIni = null;
+      return;
+    }
+
+    const tanggal = document.getElementById("tanggal").value;
+    const isLibur = document.getElementById("liburNasional").checked;
+    const isWeekend = cekAkhirPekan(tanggal, isLibur);
+    const isMember = document.getElementById("member").value === "member";
+    const kodePromo = document.getElementById("kodePromo").value.trim().toUpperCase();
+    const metodeBayar = document.getElementById("metodeBayar").value;
+
+    const qtyDewasa = parseInt(document.getElementById("qtyDewasa").value) || 0;
+    const qtyAnak = parseInt(document.getElementById("qtyAnak").value) || 0;
+    const qtyLansia = parseInt(document.getElementById("qtyLansia").value) || 0;
+    const totalTiket = qtyDewasa + qtyAnak + qtyLansia;
+
+    const hargaSatuanDewasa = isWeekend ? 80000 : 65000;
+    const hargaSatuanAnak = isWeekend ? 55000 : 45000;
+    const hargaSatuanLansia = isWeekend ? 45000 : 35000;
+
+    const totalHargaDewasa = qtyDewasa * hargaSatuanDewasa;
+    const totalHargaAnak = qtyAnak * hargaSatuanAnak;
+    const totalHargaLansia = qtyLansia * hargaSatuanLansia;
+    const subtotalTiket = totalHargaDewasa + totalHargaAnak + totalHargaLansia;
+
+    const qtyLoker = parseInt(document.getElementById("qtyLoker").value) || 0;
+    const qtyBan = parseInt(document.getElementById("qtyBan").value) || 0;
+    const qtyMakan = parseInt(document.getElementById("qtyMakan").value) || 0;
+    const qtyGazebo = parseInt(document.getElementById("qtyGazebo").value) || 0;
+
+    const totalFasilitas = (qtyLoker * 10000) + (qtyBan * 15000) + (qtyMakan * 25000) + (qtyGazebo * 100000);
+
+    const hasilDiskon = hitungPersentaseDiskon(totalTiket, isMember, kodePromo);
+    const nominalDiskon = subtotalTiket * (hasilDiskon.persen / 100);
+    const hargaSetelahDiskon = subtotalTiket - nominalDiskon;
+
+    const dasarPajak = hargaSetelahDiskon + totalFasilitas;
+    const pajak = dasarPajak * 0.10;
+    const totalSetelahPajak = dasarPajak + pajak;
+
+    const persenBiayaTrx = metodeBayar === "Kartu Debit" ? 1 : 0;
+    const biayaTransaksi = totalSetelahPajak * (persenBiayaTrx / 100);
+    const biayaAdmin = 5000;
+
+    const totalPembayaran = Math.round(hargaSetelahDiskon + totalFasilitas + pajak + biayaAdmin + biayaTransaksi);
+
+    kalkulasiSaatIni = {
+      nama: document.getElementById("nama").value.trim(),
+      telepon: document.getElementById("telepon").value.trim(),
+      tanggal: tanggal,
+      kategoriHari: isWeekend ? "Akhir Pekan / Libur Nasional" : "Hari Biasa (Senin-Jumat)",
+      isMember: isMember,
+      kodePromo: hasilDiskon.promoValid ? kodePromo : "-",
+      qtyDewasa, qtyAnak, qtyLansia, totalTiket,
+      totalHargaDewasa, totalHargaAnak, totalHargaLansia, subtotalTiket,
+      qtyLoker, qtyBan, qtyMakan, qtyGazebo, totalFasilitas,
+      persenDiskon: hasilDiskon.persen,
+      keteranganDiskon: hasilDiskon.keterangan,
+      nominalDiskon,
+      hargaSetelahDiskon,
+      pajak,
+      persenBiayaTrx,
+      biayaTransaksi,
+      biayaAdmin,
+      totalPembayaran,
+      metodeBayar
+    };
+
+    document.getElementById("outKategoriHari").innerText = kalkulasiSaatIni.kategoriHari;
+    document.getElementById("outJmlDewasa").innerText = qtyDewasa;
+    document.getElementById("outHargaDewasa").innerText = formatRupiah(totalHargaDewasa);
+    document.getElementById("outJmlAnak").innerText = qtyAnak;
+    document.getElementById("outHargaAnak").innerText = formatRupiah(totalHargaAnak);
+    document.getElementById("outJmlLansia").innerText = qtyLansia;
+    document.getElementById("outHargaLansia").innerText = formatRupiah(totalHargaLansia);
+    document.getElementById("outTotalTiket").innerText = formatRupiah(subtotalTiket);
+    document.getElementById("outKetDiskon").innerText = hasilDiskon.keterangan;
+    document.getElementById("outPersenDiskon").innerText = hasilDiskon.persen + "%";
+    document.getElementById("outNominalDiskon").innerText = "- " + formatRupiah(nominalDiskon);
+    document.getElementById("outTiketSetelahDiskon").innerText = formatRupiah(hargaSetelahDiskon);
+    document.getElementById("outTotalFasilitas").innerText = formatRupiah(totalFasilitas);
+    document.getElementById("outPajak").innerText = formatRupiah(pajak);
+    document.getElementById("outPersenAdminTrx").innerText = persenBiayaTrx + "%";
+    document.getElementById("outBiayaTransaksi").innerText = formatRupiah(biayaTransaksi);
+    document.getElementById("outBiayaAdmin").innerText = formatRupiah(biayaAdmin);
+    document.getElementById("outTotalBayar").innerText = formatRupiah(totalPembayaran);
+
+    ubahMetodeBayar();
+  }
+
+  function ubahMetodeBayar() {
+    const metode = document.getElementById("metodeBayar").value;
+    const inputUang = document.getElementById("uangBayar");
+    
+    if (kalkulasiSaatIni && kalkulasiSaatIni.metodeBayar !== metode) {
+      prosesPerhitungan();
+      return;
+    }
+
+    if (metode === "Tunai") {
+      inputUang.readOnly = false;
+      inputUang.style.background = "#fff";
+      hitungKembalian();
+    } else {
+      inputUang.readOnly = true;
+      inputUang.style.background = "#e9ecef";
+      inputUang.value = kalkulasiSaatIni ? kalkulasiSaatIni.totalPembayaran : 0;
+      document.getElementById("uangKembalian").value = "Rp0";
+    }
+  }
+
+  function hitungKembalian() {
+    if (!kalkulasiSaatIni) return;
+    const metode = document.getElementById("metodeBayar").value;
+    if (metode !== "Tunai") return;
+
+    const bayar = parseFloat(document.getElementById("uangBayar").value) || 0;
+    const kembali = bayar - kalkulasiSaatIni.totalPembayaran;
+    document.getElementById("uangKembalian").value = kembali >= 0 ? formatRupiah(kembali) : "Uang Kurang (" + formatRupiah(Math.abs(kembali)) + ")";
+  }
+
+  function prosesTransaksi() {
+    prosesPerhitungan();
+    if (!kalkulasiSaatIni) return;
+
+    const sisaKapasitas = cekKapasitasHarian();
+    if (kalkulasiSaatIni.totalTiket > sisaKapasitas) {
+      alert(`Transaksi gagal! Sisa kapasitas hanya ${sisaKapasitas} tiket.`);
+      return;
+    }
+
+    const metode = document.getElementById("metodeBayar").value;
+    const uangDibayar = parseFloat(document.getElementById("uangBayar").value) || 0;
+
+    if (metode === "Tunai") {
+      if (uangDibayar < kalkulasiSaatIni.totalPembayaran) {
+        alert("Transaksi tidak dapat diselesaikan! Jumlah uang tunai kurang dari total tagihan.");
+        return;
+      }
+    } else {
+      if (uangDibayar !== kalkulasiSaatIni.totalPembayaran) {
+        alert("Pembayaran non-tunai harus sesuai dengan total tagihan!");
+        return;
+      }
+    }
+
+    const kembalian = uangDibayar - kalkulasiSaatIni.totalPembayaran;
+    const idTrx = "TRX-" + Date.now().toString().slice(-6);
+    const waktuCetak = new Date().toLocaleString("id-ID");
+
+    const dataTransaksiBaru = {
+      id: idTrx,
+      waktuCetak: waktuCetak,
+      ...kalkulasiSaatIni,
+      uangDibayar: uangDibayar,
+      kembalian: kembalian
+    };
+
+    daftarTransaksi.push(dataTransaksiBaru);
+    tampilkanStruk(dataTransaksiBaru);
+    cekKapasitasHarian();
+    renderTabelTransaksi();
+    resetFormInput();
+    alert("Transaksi berhasil disimpan dan struk dicetak!");
+  }
+
+  function tampilkanStruk(trx) {
+    document.getElementById("areaStruk").style.display = "block";
+    document.getElementById("strukIdWaktu").innerText = `${trx.id} | ${trx.waktuCetak}`;
+    document.getElementById("strukNama").innerText = trx.nama;
+    document.getElementById("strukTelp").innerText = trx.telepon;
+    document.getElementById("strukTgl").innerText = trx.tanggal;
+    document.getElementById("strukStatus").innerText = `${trx.isMember ? "Member" : "Nonmember"} / ${trx.kodePromo}`;
+
+    let htmlItem = "";
+    if (trx.qtyDewasa > 0) htmlItem += `<div class="struk-row"><span>Tiket Dewasa x${trx.qtyDewasa}</span><span>${formatRupiah(trx.totalHargaDewasa)}</span></div>`;
+    if (trx.qtyAnak > 0) htmlItem += `<div class="struk-row"><span>Tiket Anak x${trx.qtyAnak}</span><span>${formatRupiah(trx.totalHargaAnak)}</span></div>`;
+    if (trx.qtyLansia > 0) htmlItem += `<div class="struk-row"><span>Tiket Lansia x${trx.qtyLansia}</span><span>${formatRupiah(trx.totalHargaLansia)}</span></div>`;
+    if (trx.qtyLoker > 0) htmlItem += `<div class="struk-row"><span>Sewa Loker x${trx.qtyLoker}</span><span>${formatRupiah(trx.qtyLoker * 10000)}</span></div>`;
+    if (trx.qtyBan > 0) htmlItem += `<div class="struk-row"><span>Sewa Ban x${trx.qtyBan}</span><span>${formatRupiah(trx.qtyBan * 15000)}</span></div>`;
+    if (trx.qtyMakan > 0) htmlItem += `<div class="struk-row"><span>Paket Makan x${trx.qtyMakan}</span><span>${formatRupiah(trx.qtyMakan * 25000)}</span></div>`;
+    if (trx.qtyGazebo > 0) htmlItem += `<div class="struk-row"><span>Gazebo x${trx.qtyGazebo}</span><span>${formatRupiah(trx.qtyGazebo * 100000)}</span></div>`;
+
+    document.getElementById("strukDetailItem").innerHTML = htmlItem;
+    document.getElementById("strukSubTiket").innerText = formatRupiah(trx.subtotalTiket);
+    document.getElementById("strukPersenDiskon").innerText = trx.persenDiskon + "%";
+    document.getElementById("strukDiskon").innerText = "- " + formatRupiah(trx.nominalDiskon);
+    document.getElementById("strukFasilitas").innerText = formatRupiah(trx.totalFasilitas);
+    document.getElementById("strukPajak").innerText = formatRupiah(trx.pajak);
+    document.getElementById("strukBiayaTrx").innerText = formatRupiah(trx.biayaTransaksi);
+    document.getElementById("strukTotal").innerText = formatRupiah(trx.totalPembayaran);
+    document.getElementById("strukMetode").innerText = trx.metodeBayar;
+    document.getElementById("strukDibayar").innerText = formatRupiah(trx.uangDibayar);
+    document.getElementById("strukKembali").innerText = formatRupiah(trx.kembalian);
+  }
+
+  function renderTabelTransaksi() {
+    const tbody = document.getElementById("tabelTransaksiBody");
+    const filterTgl = document.getElementById("filterTanggal").value;
+    tbody.innerHTML = "";
+
+    const dataTampil = filterTgl 
+      ? daftarTransaksi.filter(item => item.tanggal === filterTgl)
+      : daftarTransaksi;
+
+    if (dataTampil.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Belum ada data transaksi${filterTgl ? " pada tanggal " + filterTgl : ""}.</td></tr>`;
+      return;
+    }
+
+    dataTampil.forEach((trx, index) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${index + 1}</td>
+        <td><strong>${trx.id}</strong></td>
+        <td>${trx.tanggal}</td>
+        <td>${trx.nama} (${trx.telepon})</td>
+        <td>${trx.totalTiket} Tiket (D:${trx.qtyDewasa}, A:${trx.qtyAnak}, L:${trx.qtyLansia})</td>
+        <td>${trx.metodeBayar}</td>
+        <td><strong>${formatRupiah(trx.totalPembayaran)}</strong></td>
+        <td>
+          <button type="button" class="btn-info" onclick="lihatStrukById('${trx.id}')">Struk</button>
+          <button type="button" class="btn-danger" onclick="hapusTransaksi('${trx.id}')">Batalkan</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function lihatStrukById(id) {
+    const trx = daftarTransaksi.find(item => item.id === id);
+    if (trx) {
+      tampilkanStruk(trx);
+      document.getElementById("areaStruk").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function hapusTransaksi(id) {
+    if (!confirm("Apakah Anda yakin ingin membatalkan/menghapus transaksi ini? Kapasitas tiket akan dikembalikan.")) return;
+    
+    const index = daftarTransaksi.findIndex(item => item.id === id);
+    if (index !== -1) {
+      daftarTransaksi.splice(index, 1);
+      cekKapasitasHarian();
+      renderTabelTransaksi();
+      alert("Transaksi dibatalkan dan kapasitas pengunjung telah dikembalikan.");
+    }
+  }
+
+  function resetFilterTanggal() {
+    document.getElementById("filterTanggal").value = "";
+    renderTabelTransaksi();
+  }
+
+  function resetFormInput() {
+    document.getElementById("nama").value = "";
+    document.getElementById("telepon").value = "";
+    document.getElementById("qtyDewasa").value = 0;
+    document.getElementById("qtyAnak").value = 0;
+    document.getElementById("qtyLansia").value = 0;
+    document.getElementById("qtyLoker").value = 0;
+    document.getElementById("qtyBan").value = 0;
+    document.getElementById("qtyMakan").value = 0;
+    document.getElementById("qtyGazebo").value = 0;
+    document.getElementById("kodePromo").value = "";
+    document.getElementById("uangBayar").value = 0;
+    document.getElementById("uangKembalian").value = "Rp0";
+    kalkulasiSaatIni = null;
+  }
+</script>
+
+</body>
+</html>
