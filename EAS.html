@@ -660,7 +660,7 @@
             }else{
                 diskon += 0;
             }
-
+            let jumlahFasilitas = TicketLocker + TiketBan + TiketMakan + TiketGazebo;
             let TotalHargaFasilitas = (TiketLocker * daftarHarga[3].harga) + (TiketBan * daftarHarga[4].harga) + (TiketMakan * daftarHarga[5].harga) + (TiketGazebo * daftarHarga[6].harga);
             if(kodePromo === "WATER10") {
                 diskonKode = persen[4].persen;
@@ -734,21 +734,31 @@
               jam: jamSekarang,
               nama: nama,
               noTelepon: telepon,
-              memberStruk: StatusMember === 1 ? "Member" : "Non-Member",
-              TiketDewasa: TiketDewasa,
+              memberStruk: StatusMember === 1 ? "Member" : "Non-Member",              
               hargaDewasa: hargaDewasa,
-              TotalDewasa: TotalDewasa,
-              TiketAnak: TiketAnak,
+              TotalDewasa: TotalDewasa,              
               hargaAnak: hargaAnak,
-              TotalAnak: TotalAnak,
-              TiketLansia: TiketLansia,
+              TotalAnak: TotalAnak,              
               hargaLansia: hargaLansia,
               TotalLansia: TotalLansia,
               qtyDewasa: TiketDewasa,
               qtyAnak: TiketAnak,
               qtyLansia: TiketLansia,
+              qtyLoker: TicketLocker,
+              hargaLoker: hargaLoker,
+              totalLoker: TicketLocker*hargaLoker,
+              qtyBan: TiketBan,
+              hargaBan: hargaBan,
+              totalBan: TiketBan*hargaBan,
+              qtyMakan: TiketMakan,
+              hargaMakan: hargaMakan,
+              totalMakan: TiketMakan*hargaMakan,
+              qtyGazebo: TiketGazebo,
+              hargaGazebo: hargaGazebo,
+              totalGazebo: TiketGazebo*hargaGazebo,
               totalTiket: totalTiket,
               totalHarga: totalHarga,
+              totalFasilitas: jumlahFasilitas,
               hargaDiskon: hargaDiskon,
               pajak: pajak,
               hargaAkhir: hargaAkhir,
@@ -852,9 +862,7 @@
           if (trx) {
             cetakStruk(trx);
           }
-        }
-
-        
+        }        
 
         function buatDataStruk(d) {
           let uangTunai = d.metode === "tunai" ? d.uangTunai : d.hargaAkhir;
@@ -877,17 +885,31 @@
             struk += "Member : " + d.memberStruk + "\n";
             struk += "--------------------------------\n";
 
-            struk += formatBaris("Total Tiket: ", d.totalTiket)
-            struk += "\nRincian:\n";
-            if (d.TiketDewasa > 0) {
-                struk += formatBaris(d.TiketDewasa + " x " + d.hargaDewasa, d.TotalDewasa);
+            struk += formatBaris("Total Tiket: ", d.totalTiket);
+            struk += "Rincian:\n";
+            if (d.qtyDewasa > 0) {
+                struk += formatBaris(d.qtyDewasa + " x " + d.hargaDewasa, d.TotalDewasa);
             }
-            if (d.TiketAnak > 0) {
-                struk += formatBaris(d.TiketAnak + " x " + d.hargaAnak, d.TotalAnak);
+            if (d.qtyAnak > 0) {
+                struk += formatBaris(d.qtyAnak + " x " + d.hargaAnak, d.TotalAnak);
             }
-            if (d.TiketLansia > 0) {
-                struk += formatBaris(d.TiketLansia + " x " + d.hargaLansia, d.TotalLansia);
+            if (d.qtyLansia > 0) {
+                struk += formatBaris(d.qtyLansia + " x " + d.hargaLansia, d.TotalLansia);
             }
+            struk += formatBaris("\nTotal Fasilitas: ", d.totalFasilitas);
+            if (d.qtyLoker > 0) {
+                struk += formatBaris(d.qtyLoker + " x " + d.hargaLoker, d.totalLoker);
+            }
+            if (d.qtyBan > 0) {
+                struk += formatBaris(d.qtyBan + " x " + d.hargaBan, d.totalBan);
+            }
+            if (d.qtyMakan > 0) {
+                struk += formatBaris(d.qtyMakan + " x " + d.hargaMakan, d.totalMakan);
+            }
+            if (d.qtyGazebo > 0) {
+                struk += formatBaris(d.qtyGazebo + " x " + d.hargaGazebo, d.totalGazebo);
+            }
+            
             
             struk += "--------------------------------\n";
             struk += BOLD_ON;
@@ -945,6 +967,22 @@
             document.getElementById("metode_pembayaran").selectedIndex = 0;
             document.getElementById("uangBayar").value = "";
             document.getElementById("outKembalian").textContent = "Rp0";
+        }
+
+        function resetFilterTanggal() {
+          document.getElementById("filterTanggal").value = "";
+          renderTabelTransaksi();
+        }
+
+        function hapusTransaksi(id) {
+          const index = dataUtama.findIndex(item => item.id == id);
+          if (index !== -1) {
+            if (dataUtama[index].tanggal === tanggalAktif) {
+              totalPengunjungHariIni -= dataUtama[index].totalTiket;
+            }
+            dataUtama.splice(index, 1);
+            renderTabelTransaksi();
+          }
         }
         setTanggalHariIni();
     </script>
