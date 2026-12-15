@@ -921,6 +921,8 @@
             struk += BOLD_ON;
             struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas));
             struk += BOLD_OFF;
+            struk += "--------------------------------\n";
+            struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas+d.totalHarga));
             struk += formatBaris("Disc", "- " + formatRupiah(d.hargaDiskon));            
             struk += formatBaris("PPN 10%", formatRupiah(d.pajak));
             struk += BOLD_ON;
