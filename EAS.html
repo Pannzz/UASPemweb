@@ -758,6 +758,7 @@
               totalGazebo: TiketGazebo*daftarHarga[6].harga,
               totalTiket: totalTiket,
               totalHarga: totalHarga,
+              totalHargaFasilitas: TotalHargaFasilitas,
               totalFasilitas: jumlahFasilitas,
               hargaDiskon: hargaDiskon,
               pajak: pajak,
@@ -894,6 +895,12 @@
             if (d.qtyLansia > 0) {
                 struk += formatBaris(d.qtyLansia + " x " + d.hargaLansia, d.TotalLansia);
             }
+            
+            struk += "--------------------------------\n";
+            struk += BOLD_ON;
+            struk += formatBaris("TOTAL", formatRupiah(d.totalHarga));
+            struk += BOLD_OFF;
+            struk += "--------------------------------\n";
             struk += formatBaris("\nTotal Fasilitas: ", d.totalFasilitas);
             struk += "Rincian:\n";
             if (d.qtyLoker > 0) {
@@ -912,7 +919,7 @@
             
             struk += "--------------------------------\n";
             struk += BOLD_ON;
-            struk += formatBaris("TOTAL", formatRupiah(d.totalHarga));
+            struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas));
             struk += BOLD_OFF;
             struk += formatBaris("Disc", "- " + formatRupiah(d.hargaDiskon));            
             struk += formatBaris("PPN 10%", formatRupiah(d.pajak));
