@@ -124,7 +124,7 @@
       }
       .readonly {
         width: 60%;
-        height: 30px;
+        height: 35px;
         border-radius: 5px;
         border: 1px solid #ccc;
         background-color: #f0f0f0;
@@ -133,6 +133,9 @@
       } 
       input[type="radio"] {
         margin-top: 10px;
+      }
+      input[type="date"]{
+        background-color: #f0f0f0;
       }
       .submitButton {
         width: 70%;
@@ -344,7 +347,7 @@
             </div>
             <div class="group">
             <label>Tanggal:</label>
-            <input class="readonly" type="text" id="tanggal" readonly />
+            <input type="date" id="tanggal" required />
             </div>
             
         </div>
@@ -549,8 +552,6 @@
         let nomorUrut = 1;
         let totalAkhirGlobal = 0;
         let batasPengunjungHarian = 200;
-        let totalPengunjungHariIni = 0;
-        let tanggalAktif = setTanggalHariIni();
         let dataSementara = {};
         let dataUtama = [];
 
@@ -572,7 +573,7 @@
             return "Rp" + angka.toLocaleString("id-ID");
         }
         function hitungTotalHarga() {
-          cekGantiHari();
+          ;
             let kodePromo = " ";
             let StatusMember = 0, TotalDewasa = 0, TotalAnak = 0, TotalLansia = 0, totalTiket = 0, totalHarga = 0;
             let daftarHarga = [
@@ -598,8 +599,12 @@
             let hargaDewasa, hargaAnak, hargaLansia;
             let persenPajak = 10;
             let AdminPembayaran = 0
-            let hari = new Date().getDay(); // 0 = Minggu, 1 = Senin, ..., 6 = Sabtu
-            let tanggal = document.getElementById("tanggal");
+            let tglInputRaw = document.getElementById("tanggal").value;
+            if (!tglInputRaw) {
+              alert("Silakan pilih tanggal kunjungan terlebih dahulu!");
+              return;
+            }
+            let hari = new Date(tglInputRaw).getDay(); 
             let nama = document.getElementById("nama").value.trim();
             let telepon = document.getElementById("telepon").value.trim();
             let TiketDewasa = Number(document.getElementById("jumlah_dewasa").value);
@@ -620,11 +625,17 @@
             
             
             totalTiket = TiketDewasa + TiketAnak + TiketLansia;
-            let sisaKuota = batasPengunjungHarian - totalPengunjungHariIni;
+            let tanggalKunjungan = getTanggalInput();
+            let pengunjungTanggalIni = dataUtama
+              .filter(item => item.tanggal === tanggalKunjungan)
+              .reduce((total, item) => total + item.totalTiket, 0);
+
+            let sisaKuota = batasPengunjungHarian - pengunjungTanggalIni;
             if (totalTiket > sisaKuota) {
-              alert(`Kuota pengunjung hari ini tidak mencukupi! Sisa kuota: ${sisaKuota} orang.`);
+              alert(`Kuota pengunjung pada tanggal ${tanggalKunjungan} tidak mencukupi! Sisa kuota: ${sisaKuota} orang.`);
               return;
             }
+            
             document.querySelector(".struk").style.display = "block";
             document.querySelector(".struk").scrollIntoView({ behavior: "smooth" });
 
@@ -702,7 +713,7 @@
             hitungKembalian();
 
             let noTransaksi = `WB-${String(nomorUrut).padStart(3, "0")}`;
-            document.getElementById("outTanggal").textContent = setTanggalHariIni();
+            document.getElementById("outTanggal").textContent = tanggalKunjungan;
             document.getElementById("outTiket").textContent = noTransaksi;
             document.getElementById("outNama").textContent = nama;
             document.getElementById("outTelepon").textContent = telepon;
@@ -730,7 +741,7 @@
             dataSementara = {  
               id: Date.now(),
               kode: noTransaksi,
-              tanggal: setTanggalHariIni(),
+              tanggal: tanggalKunjungan,
               jam: jamSekarang,
               nama: nama,
               noTelepon: telepon,
@@ -771,9 +782,8 @@
         }
 
         function simpanTransaksi(){
-          cekGantiHari();
+          ;
           dataSementara.uangTunai = dataSementara.metode === "tunai" ? Number(document.getElementById("uangBayar").value) : dataSementara.hargaAkhir;
-          totalPengunjungHariIni += dataSementara.totalTiket;
           dataUtama.push(dataSementara);         
 
           nomorUrut+=1;
@@ -829,7 +839,7 @@
               <td>${trx.noTelepon}</td>
               <td>${trx.totalTiket} Tiket (D:${trx.qtyDewasa}, A:${trx.qtyAnak}, L:${trx.qtyLansia})</td>
               <td>${trx.metodeBayar}</td>
-              <td><strong>${trx.Total}</strong></td>
+              <td><strong>${formatRupiah(trx.hargaAkhir)}</strong></td>
               <td>
               <button type="button" class="btn-info" onclick="lihatStrukById('${trx.id}')">Struk</button>
               <button type="button" class="btn-danger" onclick="hapusTransaksi('${trx.id}')">Batalkan</button>
@@ -839,22 +849,12 @@
           });
         }
 
-        function setTanggalHariIni() {
-            let now = new Date();
-            let dd = String(now.getDate()).padStart(2, "0");
-            let mm = String(now.getMonth() + 1).padStart(2, "0");
-            let yyyy = now.getFullYear();
-            tanggal.value = `${dd}/${mm}/${yyyy}`;
-            return tanggal.value;
-        }
-
-        function cekGantiHari() {
-            let hariIni = setTanggalHariIni();
-            if (hariIni !== tanggalAktif) {
-              totalPengunjungHariIni = 0;
-              tanggalAktif = hariIni;
-            }
-        }
+        function getTanggalInput() {
+          let tglVal = document.getElementById("tanggal").value; // format: YYYY-MM-DD
+          if (!tglVal) return "";
+          const [yyyy, mm, dd] = tglVal.split("-");
+          return `${dd}/${mm}/${yyyy}`;
+        }        
 
         function lihatStrukById(id) {
           let trx = dataUtama.find(item => item.id == id);
@@ -900,29 +900,32 @@
             struk += BOLD_ON;
             struk += formatBaris("TOTAL", formatRupiah(d.totalHarga));
             struk += BOLD_OFF;
-            struk += "--------------------------------\n";
-            struk += formatBaris("\nTotal Fasilitas: ", d.totalFasilitas);
-            struk += "Rincian:\n";
-            if (d.qtyLoker > 0) {
+            if(d.totalFasilitas > 0){
+              struk += "--------------------------------\n";
+              struk += formatBaris("Total Fasilitas: ", d.totalFasilitas);
+              struk += "Rincian:\n";
+              if (d.qtyLoker > 0) {
                 struk += formatBaris(d.qtyLoker + " x " + d.hargaLoker, d.totalLoker);
-            }
-            if (d.qtyBan > 0) {
+              }
+              if (d.qtyBan > 0) {
                 struk += formatBaris(d.qtyBan + " x " + d.hargaBan, d.totalBan);
-            }
-            if (d.qtyMakan > 0) {
+              }
+              if (d.qtyMakan > 0) {
                 struk += formatBaris(d.qtyMakan + " x " + d.hargaMakan, d.totalMakan);
-            }
-            if (d.qtyGazebo > 0) {
+              }
+              if (d.qtyGazebo > 0) {
                 struk += formatBaris(d.qtyGazebo + " x " + d.hargaGazebo, d.totalGazebo);
+              }
+            
+            
+            
+              struk += "--------------------------------\n";
+              struk += BOLD_ON;
+              struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas));
+              struk += BOLD_OFF;
+              struk += "--------------------------------\n";
+              struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas+d.totalHarga));
             }
-            
-            
-            struk += "--------------------------------\n";
-            struk += BOLD_ON;
-            struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas));
-            struk += BOLD_OFF;
-            struk += "--------------------------------\n";
-            struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas+d.totalHarga));
             struk += formatBaris("Disc", "- " + formatRupiah(d.hargaDiskon));            
             struk += formatBaris("PPN 10%", formatRupiah(d.pajak));
             struk += BOLD_ON;
@@ -949,6 +952,27 @@
                 await kirimKeWebBluetooth(rawData);
             }
         }
+        async function kirimKeWebBluetooth(rawData) {
+          try {
+            const device = await navigator.bluetooth.requestDevice({
+              acceptAllDevices: true,
+              optionalServices: ["000018f0-0000-1000-8000-00805f9b34fb"]
+            });
+
+            const server = await device.gatt.connect();
+            const service = await server.getPrimaryService("000018f0-0000-1000-8000-00805f9b34fb");
+            const characteristic = await service.getCharacteristic("00002af1-0000-1000-8000-00805f9b34fb");
+
+            const encoder = new TextEncoder();
+            const data = encoder.encode(rawData);
+
+            for (let i = 0; i < data.length; i += 20) {
+              await characteristic.writeValue(data.slice(i, i + 20));
+            }
+          } catch (err) {
+            alert("Gagal cetak Bluetooth: " + err.message);
+          }
+        }
 
         function formatBaris(kiri, kanan, lebar = 32) {
             const teksKiri = String(kiri);
@@ -960,6 +984,7 @@
         function resetForm() {
             document.querySelector(".struk").style.display = "none";
             document.querySelector(".UangBayar").style.display = "none";
+            document.getElementById("tanggal").value = "";
             document.getElementById("nama").value = "";
             document.getElementById("telepon").value = "";
             document.getElementById("jumlah_dewasa").value = "";
@@ -984,15 +1009,11 @@
 
         function hapusTransaksi(id) {
           const index = dataUtama.findIndex(item => item.id == id);
-          if (index !== -1) {
-            if (dataUtama[index].tanggal === tanggalAktif) {
-              totalPengunjungHariIni -= dataUtama[index].totalTiket;
-            }
+          if (index !== -1) {            
             dataUtama.splice(index, 1);
             renderTabelTransaksi();
           }
         }
-        setTanggalHariIni();
     </script>
   </body>
 </html>
