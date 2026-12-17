@@ -560,7 +560,9 @@
           {kode: "WATER10", persen: (10/100)},
           {kode: "FAMILY15", persen: (15/100)},
           {kode: "Pajak", persen: (10/100)},
-          {kode: "DEBIT", persen: (1/100)},
+          {kode: "DEBIT", persen: (1/100)},   
+          {kode: "batasDiskonKode", persen: (25/100)},
+          {kode: "batasDiskonMember", persen: (20/100)},       
         ];
         let hargaDewasa, hargaAnak, hargaLansia;
         let AdminPembayaran = 0;
@@ -586,6 +588,22 @@
         let MetodePembayaran = document.getElementById("metode_pembayaran").value;
 
         totalTiket = TiketDewasa + TiketAnak + TiketLansia;
+        if (!nama || !telepon) {
+          document.querySelector(".header").scrollIntoView({ behavior: "smooth" });
+          alert("Nama dan nomor telepon wajib diisi!");
+          return;
+        }
+        if (totalTiket <= 0) {
+          document.querySelector(".footer").scrollIntoView({ behavior: "smooth" });
+          alert("Minimal pesan 1 tiket!");
+          return;
+        }
+        if (!MetodePembayaran) {
+          document.querySelector(".table2").scrollIntoView({ behavior: "smooth" });
+          alert("Pilih metode pembayaran terlebih dahulu!");
+          return;
+        }
+
         let tanggalKunjungan = getTanggalInput();
         let pengunjungTanggalIni = dataUtama
           .filter(item => item.tanggal === tanggalKunjungan)
@@ -630,6 +648,8 @@
 
         if (StatusMember == 1) {
           diskonMember = diskon + persen[3].persen;
+        }else{
+          diskonMember = diskon;
         }
         
         let TotalHargaFasilitas = (TiketLocker * daftarHarga[3].harga) + (TiketBan * daftarHarga[4].harga) + (TiketMakan * daftarHarga[5].harga) + (TiketGazebo * daftarHarga[6].harga);
@@ -641,14 +661,11 @@
         } else {
           diskonKode = 0;
         }
-        console.log(diskonKode);
-        console.log(diskonMember);
-              
 
         if (diskonKode > diskonMember) {
-          diskon = diskonKode;
+          diskon = Math.min(diskonKode, persen[8].persen);
         }else{
-          diskon = diskonMember;
+          diskon = Math.min(diskonMember, persen[9].persen);
         }
         
         let hargaDiskon = totalHarga * diskon;
@@ -710,11 +727,19 @@
           qtyLansia: TiketLansia,
           totalTiket: totalTiket,
           hargaAkhir: hargaAkhir,
-          metodeBayar: metodeBayar || "-"
+          metodeBayar: metodeBayar
         };
       }
 
       function simpanTransaksi() {
+        if (dataSementara.metodeBayar === "Tunai") {
+          let bayar = Number(document.getElementById("uangBayar").value);
+          if (bayar < totalAkhirGlobal) {
+            document.querySelector(".UangBayar").scrollIntoView({ behavior: "smooth" });
+            alert("Uang pembayaran kurang! Transaksi tidak dapat diselesaikan.");            
+            return;
+          }
+        }       
         dataUtama.push(dataSementara);         
 
         nomorUrut += 1;
