@@ -499,7 +499,7 @@
         <label>LAPORAN DAFTAR TRANSAKSI HARIAN</label>
       </div>
       <div class="footerLaporan">
-        <label>Filter Tanggal Kunjungan</label>
+        <label>Tanggal Kunjungan</label>
         <div class="row-2col">    
           <input type="date" id="filterTanggal" onchange="renderTabelTransaksi()">            
           <div class="form-group" style="display:flex; align-items:flex-end;">
@@ -566,6 +566,7 @@
         let AdminPembayaran = 0;
         let tglInputRaw = document.getElementById("tanggal").value;
         if (!tglInputRaw) {
+          document.querySelector(".header").scrollIntoView({ behavior: "smooth" });
           alert("Silakan pilih tanggal kunjungan terlebih dahulu!");
           return;
         }
@@ -601,6 +602,7 @@
 
         let diskon = 0;
         let diskonKode = 0;
+        let diskonMember = 0;
         if (hari === 0 || hari === 6) {
           hargaDewasa = daftarHarga[0].hargaWeekend;
           hargaAnak = daftarHarga[1].hargaWeekend;
@@ -625,28 +627,35 @@
         } else {
           diskon = 0;
         }
-        
-        if (StatusMember == 1) {
-          diskon += persen[3].persen;
-        }
 
+        if (StatusMember == 1) {
+          diskonMember = diskon + persen[3].persen;
+        }
+        
         let TotalHargaFasilitas = (TiketLocker * daftarHarga[3].harga) + (TiketBan * daftarHarga[4].harga) + (TiketMakan * daftarHarga[5].harga) + (TiketGazebo * daftarHarga[6].harga);
+        
         if (kodePromo === "WATER10") {
-          diskonKode = persen[4].persen;
+          diskonKode = diskon + persen[4].persen;
         } else if (kodePromo === "FAMILY15" && totalTiket >= 5) {
-          diskonKode = persen[5].persen;
+          diskonKode = diskon + persen[5].persen;
         } else {
           diskonKode = 0;
         }
+        console.log(diskonKode);
+        console.log(diskonMember);
+              
 
-        if (diskonKode > diskon) {
+        if (diskonKode > diskonMember) {
           diskon = diskonKode;
+        }else{
+          diskon = diskonMember;
         }
         
         let hargaDiskon = totalHarga * diskon;
-        let totalHargaDiskon = (totalHarga - hargaDiskon) + TotalHargaFasilitas;
-        let pajak = totalHargaDiskon * persen[6].persen;
-        let HargaSetelahPajak = totalHargaDiskon + pajak;
+        let totalHargaDiskon = (totalHarga - hargaDiskon);
+        let sebelumPajak = totalHargaDiskon + TotalHargaFasilitas;
+        let pajak = sebelumPajak * persen[6].persen ;
+        let HargaSetelahPajak = sebelumPajak + pajak;
         let HargaSetelahAdmin = HargaSetelahPajak + daftarHarga[7].harga;
         let metodeBayar;
         if (MetodePembayaran == "tunai") {
@@ -662,7 +671,7 @@
           AdminPembayaran = persen[7].persen;
           document.querySelector(".UangBayar").style.display = "none";
         }
-        let hargaBiayaTransaksi = HargaSetelahAdmin * AdminPembayaran;
+        let hargaBiayaTransaksi = Math.round(HargaSetelahPajak * AdminPembayaran);
         let hargaAkhir = HargaSetelahAdmin + hargaBiayaTransaksi;
         totalAkhirGlobal = hargaAkhir;
         hitungKembalian();
@@ -679,13 +688,13 @@
         document.getElementById("outTiketLansia").textContent = TiketLansia + " x " + hargaLansia;
         document.getElementById("outTotalLansia").textContent = formatRupiah(TotalLansia);
         document.getElementById("outTotalHarga").textContent = formatRupiah(totalHarga);
-        document.getElementById("outDiskon").textContent = diskon * 100 + "%";
+        document.getElementById("outDiskon").textContent = Math.round(diskon * 100 )+ "%";
         document.getElementById("outPenguranganDiskon").textContent = formatRupiah(hargaDiskon);
         document.getElementById("outTotalFasilitas").textContent = formatRupiah(TotalHargaFasilitas);
-        document.getElementById("outPajak").textContent = persen[6].persen * 100 + "% x " + formatRupiah(totalHargaDiskon);
+        document.getElementById("outPajak").textContent = persen[6].persen * 100 + "% x " + formatRupiah(sebelumPajak);
         document.getElementById("outHargaPajak").textContent = formatRupiah(pajak);
         document.getElementById("outAdmin").textContent = formatRupiah(daftarHarga[7].harga);
-        document.getElementById("outPersenAdmin").textContent = AdminPembayaran * 100 + "%";
+        document.getElementById("outPersenAdmin").textContent = AdminPembayaran * 100 + "% x " + formatRupiah(HargaSetelahPajak);
         document.getElementById("outBiayaTransaksi").textContent = formatRupiah(hargaBiayaTransaksi);
         document.getElementById("outTotalHargaDiskon").textContent = formatRupiah(totalHargaDiskon);
         document.getElementById("outTotalBayar").textContent = formatRupiah(hargaAkhir);
