@@ -68,6 +68,7 @@
         border-radius: 5px;
         height: 30px;
         border: 1px solid #ccc;
+        background-color: #f0f0f0;
       }
       #kode_promo {
         width: 235px;
@@ -86,7 +87,6 @@
         border-radius: 5px;
         border: 1px solid #ccc;
       }
-      
       .input_tiket {
         margin-top: 5px;
         width: 80%;
@@ -133,9 +133,6 @@
       } 
       input[type="radio"] {
         margin-top: 10px;
-      }
-      input[type="date"]{
-        background-color: #f0f0f0;
       }
       .submitButton {
         width: 70%;
@@ -217,7 +214,6 @@
         flex-shrink: 0;
         transition: all 0.15s ease;
       }
-
       .radio-card input[type="radio"]::before {
         content: "";
         width: 8px;
@@ -227,15 +223,12 @@
         transition: transform 0.15s ease;
         background-color: var(--primary);
       }
-
       .radio-card input[type="radio"]:checked {
         border-color: var(--primary);
       }
-
       .radio-card input[type="radio"]:checked::before {
         transform: scale(1);
       }
-
       .radio-card:has(input[type="radio"]:checked) {
         border-color: var(--primary);
         background-color: #ffffff;
@@ -247,7 +240,6 @@
         max-width: auto;
       }
       .tabelOut{
-        
         border-collapse: collapse;
         border: 1px solid;
         width: 100%;
@@ -278,18 +270,16 @@
         font-size: 20px;
       }
 
-      
-      
       @media (max-width: 480px) {
         #metode_pembayaran {
-        width: 247px;
-        height: 40px;
-        margin: 0px;
+          width: 247px;
+          height: 40px;
+          margin: 0px;
         }
         #kode_promo {
-            width: 235px;
-            margin-top:0px;
-            margin-left:0px;
+          width: 235px;
+          margin-top:0px;
+          margin-left:0px;
         }
         #uangBayar{
           font-size:14px;
@@ -310,8 +300,8 @@
           gap: 12px;
         }
         .footer, .footerStruk{
-            font-size: 14px;
-            padding: 15px 20px;
+          font-size: 14px;
+          padding: 15px 20px;
         }
         .tabelOut{
           font-size: 11px;
@@ -329,9 +319,7 @@
         .radio-card{
           font-size: 12px;
         }
-
       }
-      
     </style>
   </head>
   <body>
@@ -340,680 +328,488 @@
     </div>
 
     <div class="footer">
-        <div class="row-2col">
-            <div class="group">
-            <label>No. Tiket:</label>
-            <input class="readonly" type="text" id="no_tiket" value="WB-001" readonly />
-            </div>
-            <div class="group">
-            <label>Tanggal:</label>
-            <input type="date" id="tanggal" required />
-            </div>
-            
+      <div class="row-2col">
+        <div class="group">
+          <label>No. Tiket:</label>
+          <input class="readonly" type="text" id="no_tiket" value="WB-001" readonly />
         </div>
-          
-        
-      
-        <label>Nama Pengunjung:</label><br>
-        <input class="input_text" type="text" id="nama" placeholder="Masukkan nama pengunjung" required><br /><br />
-        <label>Nomor Telepon:</label><br>
-        <input class="input_text" type="number" id="telepon" name="telepon" placeholder="Masukkan nomor telepon" required/><br /><br />
+        <div class="group">
+          <label>Tanggal:</label>
+          <input type="date" id="tanggal" required />
+        </div>
+      </div>
 
-        <label>Jumlah Tiket:</label><br>
-        <div class="row-3col">
-            <div><label>Dewasa:</label>
-                <input class="input_tiket" type="number" id="jumlah_dewasa" name="jumlah_dewasa" placeholder="0" min="0"/>
-            </div>
-            <div >
-                <label>Anak-anak:</label>
-                <input class="input_tiket" type="number" id="jumlah_anak" name="jumlah_anak" placeholder="0" min="0"/>
-            </div>
-            <div >
-                <label>Lansia:</label>
-                <input class="input_tiket" type="number" id="jumlah_lansia" name="jumlah_lansia" placeholder="0" min="0"/>
-            </div>
+      <label>Nama Pengunjung:</label><br>
+      <input class="input_text" type="text" id="nama" placeholder="Masukkan nama pengunjung" required><br /><br />
+      <label>Nomor Telepon:</label><br>
+      <input class="input_text" type="number" id="telepon" name="telepon" placeholder="Masukkan nomor telepon" required/><br /><br />
+
+      <label>Jumlah Tiket:</label><br>
+      <div class="row-3col">
+        <div>
+          <label>Dewasa:</label>
+          <input class="input_tiket" type="number" id="jumlah_dewasa" name="jumlah_dewasa" placeholder="0" min="0"/>
         </div>
-        
-        <br>
-      
-        <label>Status Keanggotaan</label><br />
-        <div class="row-2col">
-          <label class="radio-card"> 
+        <div>
+          <label>Anak-anak:</label>
+          <input class="input_tiket" type="number" id="jumlah_anak" name="jumlah_anak" placeholder="0" min="0"/>
+        </div>
+        <div>
+          <label>Lansia:</label>
+          <input class="input_tiket" type="number" id="jumlah_lansia" name="jumlah_lansia" placeholder="0" min="0"/>
+        </div>
+      </div>
+      <br>
+
+      <label>Status Keanggotaan</label><br />
+      <div class="row-2col">
+        <label class="radio-card"> 
           <input type="radio" id="member" name="keanggotaan" value="1" />
           <div class="radio-content">
-            <span >Member</span>
+            <span>Member</span>
           </div>
         </label>
-        
         <label class="radio-card">
-        <input type="radio" id="non-member" name="keanggotaan" value="0" />
-        <span >Non-Member</span>
+          <input type="radio" id="non-member" name="keanggotaan" value="0" />
+          <span>Non-Member</span>
         </label>
-        </div><br>
+      </div><br>
 
-        <label>Fasilitas Tambahan:</label><br>
-        <table class="table2">
-            <tr>
-                <td><label>1. Sewa Loker</label></td>
-                <td><input class="input_Fasilitas" type="number" id="jumlah_locker" name="jumlah_locker" placeholder="0" min=""></td>
-            </tr>
-            <tr>
-                <td><label>2. Sewa Ban</label></td>
-                <td><input class="input_Fasilitas" type="number" id="jumlah_ban" name="jumlah_ban" placeholder="0" min="0"></td>
-            </tr>
-            <tr>
-                <td><label>3. Paket Makan</label></td>
-                <td><input class="input_Fasilitas" type="number" id="jumlah_makan" name="jumlah_makan" placeholder="0" min="0"></td>
-            </tr>
-            <tr>
-                <td><label>4. Gazebo Keluarga</label></td>
-                <td><input class="input_Fasilitas" type="number" id="jumlah_gazebo" name="jumlah_gazebo" placeholder="0" min="0"></td>
-            </tr>
-        </table><br>
-
-        <label>Kode Promo:</label>
-        <input class="input_text" type="text" id="kode_promo" name="kode_promo" placeholder="Masukkan kode promo jika ada"/><br><br>
-        <label>Metode Pembayaran:</label>
-        <select  class="input_text" id="metode_pembayaran" name="metode_pembayaran">
-            <option value="" disabled selected>Pilih Pembayaran</option>
-            <option value="tunai">Tunai</option>
-            <option value="qris">Qris</option>
-            <option value="debit">Debit +1%</option>
-        </select><br>
-
-        <button class="submitButton" onclick="hitungTotalHarga()"> Hitung Total</button>
-        <button class="resetButton" onclick="resetForm()"> Reset</button>
-
- 
-
-    </div>
-    <div class="struk">
-    <div class="headerStruk">
-            <label>PEMBAYARAN</label>
-    </div>
-    <div class="footerStruk">
-      <div class="hasil-meta">
-        <div><strong>No. Tiket: </strong><span id="outTiket"></span></div>
-        <div><strong>Tanggal Kunjungan: </strong><span id="outTanggal"></span></div>
-        <div><strong>Nama Pengunjung: </strong><span id="outNama">-</span></div>
-        <div><strong>Nomor Telepon: </strong><span id="outTelepon">-</span></div>
-      </div>
-      
-      <table class="tabelOut">
-        <tr style="background-color: rgb(234, 232, 232); color: #000000;">
-          <th>Komponen</th>
-          <th>Perhitungan</th>
-          <th>Hasil</th>
+      <label>Fasilitas Tambahan:</label><br>
+      <table class="table2">
+        <tr>
+          <td><label>1. Sewa Loker</label></td>
+          <td><input class="input_Fasilitas" type="number" id="jumlah_locker" name="jumlah_locker" placeholder="0" min="0"></td>
         </tr>
         <tr>
-          <td>Tiket Dewasa</td>
-          <td><span id="outTiketDewasa">-</span></td>
-          <td><span id="outTotalDewasa">-</span></td>
+          <td><label>2. Sewa Ban</label></td>
+          <td><input class="input_Fasilitas" type="number" id="jumlah_ban" name="jumlah_ban" placeholder="0" min="0"></td>
         </tr>
         <tr>
-          <td>Tiket Anak-anak</td>
-          <td><span id="outTiketAnak">-</span></td>
-          <td><span id="outTotalAnak">-</span></td>
+          <td><label>3. Paket Makan</label></td>
+          <td><input class="input_Fasilitas" type="number" id="jumlah_makan" name="jumlah_makan" placeholder="0" min="0"></td>
         </tr>
         <tr>
-          <td>Tiket Lansia</td>
-          <td><span id="outTiketLansia">-</span></td>
-          <td><span id="outTotalLansia">-</span></td>
-        </tr>
-        <tr>
-          <td>Total Harga</td>
-          <td></td>
-          <td><span  id="outTotalHarga">-</span></td>
-        </tr>
-        <tr>
-          <td>Diskon</td>
-          <td><span id="outDiskon">-</span></td>
-          <td><span  id="outPenguranganDiskon">-</span></td>
-        </tr>
-        <tr>
-          <td>Harga Setelah Diskon</td>
-          <td></td>
-          <td><span  id="outTotalHargaDiskon">-</span></td>
-        </tr>
-        <tr>
-          <td>Fasilitas</td>
-          <td></td>
-          <td><span  id="outTotalFasilitas">-</span></td>
-        </tr>
-        <tr>
-          <td>Pajak</td>
-          <td><span id="outPajak">-</span></td>
-          <td><span  id="outHargaPajak">-</span></td>
-        </tr>
-        <tr>
-          <td>Administrasi</td>
-          <td><span>-</span></td>
-          <td><span id="outAdmin">-</span></td>
-        </tr>
-        <tr>
-          <td>Biaya Transaksi</td>
-          <td><span id="outPersenAdmin"></span></td>
-          <td><span id="outBiayaTransaksi">-</span></td>
-        </tr>
-        <tr style="background-color: rgb(234, 232, 232);color: #000000;">
-          <td><b>Total Akhir</b></td>
-          <td></td>
-          <td><b id="outTotalBayar">-</b></td>
+          <td><label>4. Gazebo Keluarga</label></td>
+          <td><input class="input_Fasilitas" type="number" id="jumlah_gazebo" name="jumlah_gazebo" placeholder="0" min="0"></td>
         </tr>
       </table><br>
 
-      <div class="UangBayar">
-      <b>Uang Bayar:</b>
-      <input type="number" id="uangBayar" class="input_text" oninput="hitungKembalian()">
-      <p><b>Kembalian: </b><span id="outKembalian">Rp0</span></p>
-      </div>
-      <button class="submitButton" onclick="simpanTransaksi()"> Simpan Transaksi</button>
+      <label>Kode Promo:</label>
+      <input class="input_text" type="text" id="kode_promo" name="kode_promo" placeholder="Masukkan kode promo jika ada"/><br><br>
+      <label>Metode Pembayaran:</label>
+      <select class="input_text" id="metode_pembayaran" name="metode_pembayaran">
+        <option value="" disabled selected>Pilih Pembayaran</option>
+        <option value="tunai">Tunai</option>
+        <option value="qris">Qris</option>
+        <option value="debit">Debit +1%</option>
+      </select><br>
+
+      <button class="submitButton" onclick="hitungTotalHarga()"> Hitung Total</button>
       <button class="resetButton" onclick="resetForm()"> Reset</button>
-      </div>  
-      </div> 
+    </div>
 
-      <div class="laporan">
-        <div class="headerLaporan">
-          <label>LAPORAN DAFTAR TRANSAKSI HARIAN</label>
+    <div class="struk">
+      <div class="headerStruk">
+        <label>PEMBAYARAN</label>
+      </div>
+      <div class="footerStruk">
+        <div class="hasil-meta">
+          <div><strong>No. Tiket: </strong><span id="outTiket"></span></div>
+          <div><strong>Tanggal Kunjungan: </strong><span id="outTanggal"></span></div>
+          <div><strong>Nama Pengunjung: </strong><span id="outNama">-</span></div>
+          <div><strong>Nomor Telepon: </strong><span id="outTelepon">-</span></div>
         </div>
-        <div class="footerLaporan">
-          <label>Filter Tanggal Kunjungan</label>
-          <div class="row-2col" >    
-              <input type="date" id="filterTanggal" onchange="renderTabelTransaksi()">            
-            <div class="form-group" style="display:flex; align-items:flex-end;">
-              <button type="button" onclick="resetFilterTanggal()" class="buttonLaporan">Tampilkan Semua Transaksi</button>
-            </div>
-          </div>
-          <div style="overflow-x:auto;">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>ID Transaksi</th>
-                  <th>Tgl Kunjungan</th>
-                  <th>Nama Pemesan</th>
-                  <th>No Telepon</th>
-                  <th>Total Tiket</th>
-                  <th>Metode</th>
-                  <th>Total Bayar</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="tabelTransaksiBody">
-                <tr><td colspan="8" style="text-align:center;">Belum ada data transaksi.</td></tr>
-              </tbody>
-            </table>
-          </div>
+        
+        <table class="tabelOut">
+          <tr style="background-color: rgb(234, 232, 232); color: #000000;">
+            <th>Komponen</th>
+            <th>Perhitungan</th>
+            <th>Hasil</th>
+          </tr>
+          <tr>
+            <td>Tiket Dewasa</td>
+            <td><span id="outTiketDewasa">-</span></td>
+            <td><span id="outTotalDewasa">-</span></td>
+          </tr>
+          <tr>
+            <td>Tiket Anak-anak</td>
+            <td><span id="outTiketAnak">-</span></td>
+            <td><span id="outTotalAnak">-</span></td>
+          </tr>
+          <tr>
+            <td>Tiket Lansia</td>
+            <td><span id="outTiketLansia">-</span></td>
+            <td><span id="outTotalLansia">-</span></td>
+          </tr>
+          <tr>
+            <td>Total Harga</td>
+            <td></td>
+            <td><span id="outTotalHarga">-</span></td>
+          </tr>
+          <tr>
+            <td>Diskon</td>
+            <td><span id="outDiskon">-</span></td>
+            <td><span id="outPenguranganDiskon">-</span></td>
+          </tr>
+          <tr>
+            <td>Harga Setelah Diskon</td>
+            <td></td>
+            <td><span id="outTotalHargaDiskon">-</span></td>
+          </tr>
+          <tr>
+            <td>Fasilitas</td>
+            <td></td>
+            <td><span id="outTotalFasilitas">-</span></td>
+          </tr>
+          <tr>
+            <td>Pajak</td>
+            <td><span id="outPajak">-</span></td>
+            <td><span id="outHargaPajak">-</span></td>
+          </tr>
+          <tr>
+            <td>Administrasi</td>
+            <td><span>-</span></td>
+            <td><span id="outAdmin">-</span></td>
+          </tr>
+          <tr>
+            <td>Biaya Transaksi</td>
+            <td><span id="outPersenAdmin"></span></td>
+            <td><span id="outBiayaTransaksi">-</span></td>
+          </tr>
+          <tr style="background-color: rgb(234, 232, 232);color: #000000;">
+            <td><b>Total Akhir</b></td>
+            <td></td>
+            <td><b id="outTotalBayar">-</b></td>
+          </tr>
+        </table><br>
 
+        <div class="UangBayar">
+          <b>Uang Bayar:</b>
+          <input type="number" id="uangBayar" class="input_text" oninput="hitungKembalian()">
+          <p><b>Kembalian: </b><span id="outKembalian">Rp0</span></p>
+        </div>
+        <button class="submitButton" onclick="simpanTransaksi()"> Simpan Transaksi</button>
+        <button class="resetButton" onclick="resetForm()"> Reset</button>
+      </div>  
+    </div> 
+
+    <div class="laporan">
+      <div class="headerLaporan">
+        <label>LAPORAN DAFTAR TRANSAKSI HARIAN</label>
+      </div>
+      <div class="footerLaporan">
+        <label>Filter Tanggal Kunjungan</label>
+        <div class="row-2col">    
+          <input type="date" id="filterTanggal" onchange="renderTabelTransaksi()">            
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button type="button" onclick="resetFilterTanggal()" class="buttonLaporan">Tampilkan Semua Transaksi</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>ID Transaksi</th>
+                <th>Tgl Kunjungan</th>
+                <th>Nama Pemesan</th>
+                <th>No Telepon</th>
+                <th>Total Tiket</th>
+                <th>Metode</th>
+                <th>Total Bayar</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelTransaksiBody">
+              <tr><td colspan="9" style="text-align:center;">Belum ada data transaksi.</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-  
+    </div>
+
     <script>
-        let nomorUrut = 1;
-        let totalAkhirGlobal = 0;
-        let batasPengunjungHarian = 200;
-        let dataSementara = {};
-        let dataUtama = [];
+      let nomorUrut = 1;
+      let totalAkhirGlobal = 0;
+      let batasPengunjungHarian = 200;
+      let dataSementara = {};
+      let dataUtama = [];
 
-        const ESC = "\x1B";
-        const GS = "\x1D";
-        const INIT = ESC + "@";
-        const ALIGN_LEFT = ESC + "a" + "\x00";
-        const ALIGN_CENTER = ESC + "a" + "\x01";
-        const ALIGN_RIGHT = ESC + "a" + "\x02";
-        const BOLD_ON = ESC + "E" + "\x01";
-        const BOLD_OFF = ESC + "E" + "\x00";
-        const CUT = GS + "V" + "\x41" + "\x03";
+      function formatRupiah(angka) {
+        return "Rp" + angka.toLocaleString("id-ID");
+      }
 
-        function isAndroid() {
-            return /Android/i.test(navigator.userAgent);
-        }              
-
-        function formatRupiah(angka) {
-            return "Rp" + angka.toLocaleString("id-ID");
+      function hitungTotalHarga() {
+        let StatusMember = 0, TotalDewasa = 0, TotalAnak = 0, TotalLansia = 0, totalTiket = 0, totalHarga = 0;
+        let daftarHarga = [
+          {nama: "Harga Dewasa", hargaBiasa: 65000, hargaWeekend: 80000},
+          {nama: "Harga Anak", hargaBiasa: 45000, hargaWeekend: 55000},
+          {nama: "Harga Lansia", hargaBiasa: 35000, hargaWeekend: 45000},
+          {nama: "Harga Loker", harga: 10000},
+          {nama: "Harga Ban", harga: 15000},
+          {nama: "Harga Makan", harga: 25000},
+          {nama: "Harga Gazebo", harga: 100000},
+          {nama: "Admin", harga: 5000},
+        ];
+        let persen = [
+          {kode: "Tiket>=20", persen: (15/100)},
+          {kode: "Tiket>=10", persen: (10/100)},
+          {kode: "Tiket>=5", persen: (5/100)},
+          {kode: "StatusMember", persen: (5/100)},
+          {kode: "WATER10", persen: (10/100)},
+          {kode: "FAMILY15", persen: (15/100)},
+          {kode: "Pajak", persen: (10/100)},
+          {kode: "DEBIT", persen: (1/100)},
+        ];
+        let hargaDewasa, hargaAnak, hargaLansia;
+        let AdminPembayaran = 0;
+        let tglInputRaw = document.getElementById("tanggal").value;
+        if (!tglInputRaw) {
+          alert("Silakan pilih tanggal kunjungan terlebih dahulu!");
+          return;
         }
-        function hitungTotalHarga() {
-          ;
-            let kodePromo = " ";
-            let StatusMember = 0, TotalDewasa = 0, TotalAnak = 0, TotalLansia = 0, totalTiket = 0, totalHarga = 0;
-            let daftarHarga = [
-              {nama: "Harga Dewasa", hargaBiasa: 65000, hargaWeekend: 80000},
-              {nama: "Harga Anak", hargaBiasa: 45000, hargaWeekend: 55000},
-              {nama: "Harga Lansia", hargaBiasa: 35000, hargaWeekend: 45000},
-              {nama: "Harga Loker", harga: 10000},
-              {nama: "Harga Ban", harga: 15000},
-              {nama: "Harga Makan", harga: 25000},
-              {nama: "Harga Gazebo", harga: 100000},
-              {nama: "Admin", harga: 5000},
-            ]
-            let persen = [
-              {kode: "Tiket>=20", persen: (15/100)},
-              {kode: "Tiket>=10", persen: (10/100)},
-              {kode: "Tiket>=5", persen: (5/100)},
-              {kode: "StatusMember", persen: (5/100)},
-              {kode: "WATER10", persen: (10/100)},
-              {kode: "FAMILY15", persen: (15/100)},
-              {kode: "Pajak", persen: (10/100)},
-              {kode: "DEBIT", persen: (1/100)},
-            ]
-            let hargaDewasa, hargaAnak, hargaLansia;
-            let persenPajak = 10;
-            let AdminPembayaran = 0
-            let tglInputRaw = document.getElementById("tanggal").value;
-            if (!tglInputRaw) {
-              alert("Silakan pilih tanggal kunjungan terlebih dahulu!");
-              return;
-            }
-            let hari = new Date(tglInputRaw).getDay(); 
-            let nama = document.getElementById("nama").value.trim();
-            let telepon = document.getElementById("telepon").value.trim();
-            let TiketDewasa = Number(document.getElementById("jumlah_dewasa").value);
-            let TiketAnak = Number(document.getElementById("jumlah_anak").value);
-            let TiketLansia = Number(document.getElementById("jumlah_lansia").value);
-            let pilihanMember = document.querySelector('input[name="keanggotaan"]:checked');
-            StatusMember = pilihanMember ? Number(pilihanMember.value) : 0;
-            let TiketLocker = Number(document.getElementById("jumlah_locker").value);
-            let TiketBan = Number(document.getElementById("jumlah_ban").value);
-            let TiketMakan = Number(document.getElementById("jumlah_makan").value);
-            let TiketGazebo = Number(document.getElementById("jumlah_gazebo").value);
-            let uangTunai = Number(document.getElementById("uangBayar").value);
-            KodePromo = document.getElementById("kode_promo").value;
-            let MetodePembayaran = document.getElementById("metode_pembayaran").value;
-            kodePromo = KodePromo.toUpperCase();
+        let hari = new Date(tglInputRaw).getDay(); 
+        let nama = document.getElementById("nama").value.trim();
+        let telepon = document.getElementById("telepon").value.trim();
+        let TiketDewasa = Number(document.getElementById("jumlah_dewasa").value);
+        let TiketAnak = Number(document.getElementById("jumlah_anak").value);
+        let TiketLansia = Number(document.getElementById("jumlah_lansia").value);
+        let pilihanMember = document.querySelector('input[name="keanggotaan"]:checked');
+        StatusMember = pilihanMember ? Number(pilihanMember.value) : 0;
+        let TiketLocker = Number(document.getElementById("jumlah_locker").value);
+        let TiketBan = Number(document.getElementById("jumlah_ban").value);
+        let TiketMakan = Number(document.getElementById("jumlah_makan").value);
+        let TiketGazebo = Number(document.getElementById("jumlah_gazebo").value);
+        let kodePromo = document.getElementById("kode_promo").value.toUpperCase();
+        let MetodePembayaran = document.getElementById("metode_pembayaran").value;
 
-            
-            
-            
-            totalTiket = TiketDewasa + TiketAnak + TiketLansia;
-            let tanggalKunjungan = getTanggalInput();
-            let pengunjungTanggalIni = dataUtama
-              .filter(item => item.tanggal === tanggalKunjungan)
-              .reduce((total, item) => total + item.totalTiket, 0);
+        totalTiket = TiketDewasa + TiketAnak + TiketLansia;
+        let tanggalKunjungan = getTanggalInput();
+        let pengunjungTanggalIni = dataUtama
+          .filter(item => item.tanggal === tanggalKunjungan)
+          .reduce((total, item) => total + item.totalTiket, 0);
 
-            let sisaKuota = batasPengunjungHarian - pengunjungTanggalIni;
-            if (totalTiket > sisaKuota) {
-              alert(`Kuota pengunjung pada tanggal ${tanggalKunjungan} tidak mencukupi! Sisa kuota: ${sisaKuota} orang.`);
-              return;
-            }
-            
-            document.querySelector(".struk").style.display = "block";
-            document.querySelector(".struk").scrollIntoView({ behavior: "smooth" });
+        let sisaKuota = batasPengunjungHarian - pengunjungTanggalIni;
+        if (totalTiket > sisaKuota) {
+          alert(`Kuota pengunjung pada tanggal ${tanggalKunjungan} tidak mencukupi! Sisa kuota: ${sisaKuota} orang.`);
+          return;
+        }
+        
+        document.querySelector(".struk").style.display = "block";
+        document.querySelector(".struk").scrollIntoView({ behavior: "smooth" });
 
-            let diskon = 0;
-            let diskonKode = 0;
-            if(hari===0 || hari===6) {
-                hargaDewasa = daftarHarga[0].hargaWeekend;
-                hargaAnak = daftarHarga[1].hargaWeekend;
-                hargaLansia = daftarHarga[2].hargaWeekend;
-            } else {
-                hargaDewasa = daftarHarga[0].hargaBiasa;
-                hargaAnak = daftarHarga[1].hargaBiasa;
-                hargaLansia = daftarHarga[2].hargaBiasa;
-            }
-
-            TotalDewasa = TiketDewasa * hargaDewasa;
-            TotalAnak = TiketAnak * hargaAnak;
-            TotalLansia = TiketLansia * hargaLansia;
-            totalHarga = TotalDewasa + TotalAnak + TotalLansia;
-
-            if(totalTiket >= 20) {
-                diskon = persen[0].persen;
-            }else if(totalTiket >= 10) {
-                diskon = persen[1].persen; 
-            }else if(totalTiket >= 5) {
-                diskon = persen[2].persen;
-            }else{
-              diskon = 0;
-            }
-            
-            if(StatusMember==1){
-                diskon += persen[3].persen;
-            }else{
-                diskon += 0;
-            }
-            let jumlahFasilitas = TiketLocker + TiketBan + TiketMakan + TiketGazebo;
-            let TotalHargaFasilitas = (TiketLocker * daftarHarga[3].harga) + (TiketBan * daftarHarga[4].harga) + (TiketMakan * daftarHarga[5].harga) + (TiketGazebo * daftarHarga[6].harga);
-            if(kodePromo === "WATER10") {
-                diskonKode = persen[4].persen;
-            } else if(kodePromo === "FAMILY15"&& totalTiket >= 5) {
-                diskonKode = persen[5].persen;
-            } else {
-                diskonKode = 0;
-            }
-
-            if(diskonKode > diskon) {
-                diskon = diskonKode;
-            }else{
-                diskon = diskon;
-            }
-            
-            let hargaDiskon = totalHarga * diskon;
-            let totalHargaDiskon = totalHarga - hargaDiskon;
-            totalHargaDiskon = totalHargaDiskon + TotalHargaFasilitas;
-            let pajak = totalHargaDiskon * persen[6].persen;
-            let HargaSetelahPajak = totalHargaDiskon + pajak;
-            let HargaSetelahAdmin = HargaSetelahPajak + daftarHarga[7].harga;
-            let metodeBayar;
-            if(MetodePembayaran == "tunai") {
-              metodeBayar = "Tunai";
-                AdminPembayaran = 0;
-                document.querySelector(".UangBayar").style.display = "block";
-            } else if(MetodePembayaran == "qris") {
-              metodeBayar = "Qris";
-                AdminPembayaran = 0;
-                document.querySelector(".UangBayar").style.display = "none";
-            }else if(MetodePembayaran=="debit"){
-              metodeBayar = "Debit";
-                AdminPembayaran = persen[7].persen;
-                document.querySelector(".UangBayar").style.display = "none";
-            }
-            let hargaBiayaTransaksi = HargaSetelahAdmin * AdminPembayaran;
-            let hargaAkhir = HargaSetelahAdmin + hargaBiayaTransaksi;
-            totalAkhirGlobal = hargaAkhir;
-            hitungKembalian();
-
-            let noTransaksi = `WB-${String(nomorUrut).padStart(3, "0")}`;
-            document.getElementById("outTanggal").textContent = tanggalKunjungan;
-            document.getElementById("outTiket").textContent = noTransaksi;
-            document.getElementById("outNama").textContent = nama;
-            document.getElementById("outTelepon").textContent = telepon;
-            document.getElementById("outTiketDewasa").textContent = TiketDewasa + " x " + hargaDewasa;
-            document.getElementById("outTotalDewasa").textContent = formatRupiah(TotalDewasa);
-            document.getElementById("outTiketAnak").textContent = TiketAnak + " x " + hargaAnak;
-            document.getElementById("outTotalAnak").textContent = formatRupiah(TotalAnak);
-            document.getElementById("outTiketLansia").textContent = TiketLansia + " x " + hargaLansia;
-            document.getElementById("outTotalLansia").textContent = formatRupiah(TotalLansia);
-            document.getElementById("outTotalHarga").textContent = formatRupiah(totalHarga);
-            document.getElementById("outDiskon").textContent = diskon * 100 + "%";
-            document.getElementById("outPenguranganDiskon").textContent = formatRupiah(hargaDiskon);
-            document.getElementById("outTotalFasilitas").textContent = formatRupiah(TotalHargaFasilitas);
-            document.getElementById("outPajak").textContent = persen[6].persen * 100 + "% x " + formatRupiah(totalHargaDiskon);
-            document.getElementById("outHargaPajak").textContent = formatRupiah(pajak);
-            document.getElementById("outAdmin").textContent = formatRupiah(daftarHarga[7].harga);;
-            document.getElementById("outPersenAdmin").textContent = AdminPembayaran * 100 + "%";
-            document.getElementById("outBiayaTransaksi").textContent = formatRupiah(hargaBiayaTransaksi);
-            document.getElementById("outTotalHargaDiskon").textContent = formatRupiah(totalHargaDiskon);
-            document.getElementById("outTotalBayar").textContent = formatRupiah(hargaAkhir);
-                 
-            let jamSekarang = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-            let uangBayarSekarang = MetodePembayaran === "tunai" ? Number(document.getElementById("uangBayar").value) : hargaAkhir;
-
-            dataSementara = {  
-              id: Date.now(),
-              kode: noTransaksi,
-              tanggal: tanggalKunjungan,
-              jam: jamSekarang,
-              nama: nama,
-              noTelepon: telepon,
-              memberStruk: StatusMember === 1 ? "Member" : "Non-Member",              
-              hargaDewasa: hargaDewasa,
-              TotalDewasa: TotalDewasa,              
-              hargaAnak: hargaAnak,
-              TotalAnak: TotalAnak,              
-              hargaLansia: hargaLansia,
-              TotalLansia: TotalLansia,
-              qtyDewasa: TiketDewasa,
-              qtyAnak: TiketAnak,
-              qtyLansia: TiketLansia,
-              qtyLoker: TiketLocker,
-              hargaLoker: daftarHarga[3].harga,
-              totalLoker: TiketLocker*daftarHarga[3].harga,
-              qtyBan: TiketBan,
-              hargaBan: daftarHarga[4].harga,
-              totalBan: TiketBan*daftarHarga[4].harga,
-              qtyMakan: TiketMakan,
-              hargaMakan: daftarHarga[5].harga,
-              totalMakan: TiketMakan*daftarHarga[5].harga,
-              qtyGazebo: TiketGazebo,
-              hargaGazebo: daftarHarga[6].harga,
-              totalGazebo: TiketGazebo*daftarHarga[6].harga,
-              totalTiket: totalTiket,
-              totalHarga: totalHarga,
-              totalHargaFasilitas: TotalHargaFasilitas,
-              totalFasilitas: jumlahFasilitas,
-              hargaDiskon: hargaDiskon,
-              pajak: pajak,
-              hargaAkhir: hargaAkhir,
-              uangTunai: uangBayarSekarang,
-              metode: MetodePembayaran,
-              metodeBayar: metodeBayar || "-",
-              Total: formatRupiah(hargaAkhir),
-            }
+        let diskon = 0;
+        let diskonKode = 0;
+        if (hari === 0 || hari === 6) {
+          hargaDewasa = daftarHarga[0].hargaWeekend;
+          hargaAnak = daftarHarga[1].hargaWeekend;
+          hargaLansia = daftarHarga[2].hargaWeekend;
+        } else {
+          hargaDewasa = daftarHarga[0].hargaBiasa;
+          hargaAnak = daftarHarga[1].hargaBiasa;
+          hargaLansia = daftarHarga[2].hargaBiasa;
         }
 
-        function simpanTransaksi(){
-          ;
-          dataSementara.uangTunai = dataSementara.metode === "tunai" ? Number(document.getElementById("uangBayar").value) : dataSementara.hargaAkhir;
-          dataUtama.push(dataSementara);         
+        TotalDewasa = TiketDewasa * hargaDewasa;
+        TotalAnak = TiketAnak * hargaAnak;
+        TotalLansia = TiketLansia * hargaLansia;
+        totalHarga = TotalDewasa + TotalAnak + TotalLansia;
 
-          nomorUrut+=1;
-          dataSementara = {};
-          
-          resetForm();
-          document.getElementById("no_tiket").value = `WB-${String(nomorUrut).padStart(3, "0")}`;
-          renderTabelTransaksi();
-          console.log(dataUtama);
+        if (totalTiket >= 20) {
+          diskon = persen[0].persen;
+        } else if (totalTiket >= 10) {
+          diskon = persen[1].persen; 
+        } else if (totalTiket >= 5) {
+          diskon = persen[2].persen;
+        } else {
+          diskon = 0;
+        }
+        
+        if (StatusMember == 1) {
+          diskon += persen[3].persen;
         }
 
-        function hitungKembalian() {
-          let bayar = Number(document.getElementById("uangBayar").value);
-          let kembalian = bayar - totalAkhirGlobal;
-          let outKembalian = document.getElementById("outKembalian");
-
-          if (bayar === 0) {
-            outKembalian.textContent = "Rp0";
-            outKembalian.style.color = "black";
-          } else if (kembalian < 0) {
-            outKembalian.textContent = "Uang kurang " + formatRupiah(Math.abs(kembalian));
-            outKembalian.style.color = "red";
-          } else {
-            outKembalian.textContent = formatRupiah(kembalian);
-            outKembalian.style.color = "green";
-          }
+        let TotalHargaFasilitas = (TiketLocker * daftarHarga[3].harga) + (TiketBan * daftarHarga[4].harga) + (TiketMakan * daftarHarga[5].harga) + (TiketGazebo * daftarHarga[6].harga);
+        if (kodePromo === "WATER10") {
+          diskonKode = persen[4].persen;
+        } else if (kodePromo === "FAMILY15" && totalTiket >= 5) {
+          diskonKode = persen[5].persen;
+        } else {
+          diskonKode = 0;
         }
 
-        function renderTabelTransaksi() {
-          const tbody = document.getElementById("tabelTransaksiBody");
-          const filterTgl = document.getElementById("filterTanggal").value;
-          tbody.innerHTML = "";
-          let filterFormatted = "";
-          if (filterTgl) {
-            const [yyyy, mm, dd] = filterTgl.split("-");
-            filterFormatted = `${dd}/${mm}/${yyyy}`;
-          }
+        if (diskonKode > diskon) {
+          diskon = diskonKode;
+        }
+        
+        let hargaDiskon = totalHarga * diskon;
+        let totalHargaDiskon = (totalHarga - hargaDiskon) + TotalHargaFasilitas;
+        let pajak = totalHargaDiskon * persen[6].persen;
+        let HargaSetelahPajak = totalHargaDiskon + pajak;
+        let HargaSetelahAdmin = HargaSetelahPajak + daftarHarga[7].harga;
+        let metodeBayar;
+        if (MetodePembayaran == "tunai") {
+          metodeBayar = "Tunai";
+          AdminPembayaran = 0;
+          document.querySelector(".UangBayar").style.display = "block";
+        } else if (MetodePembayaran == "qris") {
+          metodeBayar = "Qris";
+          AdminPembayaran = 0;
+          document.querySelector(".UangBayar").style.display = "none";
+        } else if (MetodePembayaran == "debit") {
+          metodeBayar = "Debit";
+          AdminPembayaran = persen[7].persen;
+          document.querySelector(".UangBayar").style.display = "none";
+        }
+        let hargaBiayaTransaksi = HargaSetelahAdmin * AdminPembayaran;
+        let hargaAkhir = HargaSetelahAdmin + hargaBiayaTransaksi;
+        totalAkhirGlobal = hargaAkhir;
+        hitungKembalian();
 
-          const dataTampil = filterTgl ? dataUtama.filter(item => item.tanggal === filterFormatted): dataUtama;
+        let noTransaksi = `WB-${String(nomorUrut).padStart(3, "0")}`;
+        document.getElementById("outTanggal").textContent = tanggalKunjungan;
+        document.getElementById("outTiket").textContent = noTransaksi;
+        document.getElementById("outNama").textContent = nama;
+        document.getElementById("outTelepon").textContent = telepon;
+        document.getElementById("outTiketDewasa").textContent = TiketDewasa + " x " + hargaDewasa;
+        document.getElementById("outTotalDewasa").textContent = formatRupiah(TotalDewasa);
+        document.getElementById("outTiketAnak").textContent = TiketAnak + " x " + hargaAnak;
+        document.getElementById("outTotalAnak").textContent = formatRupiah(TotalAnak);
+        document.getElementById("outTiketLansia").textContent = TiketLansia + " x " + hargaLansia;
+        document.getElementById("outTotalLansia").textContent = formatRupiah(TotalLansia);
+        document.getElementById("outTotalHarga").textContent = formatRupiah(totalHarga);
+        document.getElementById("outDiskon").textContent = diskon * 100 + "%";
+        document.getElementById("outPenguranganDiskon").textContent = formatRupiah(hargaDiskon);
+        document.getElementById("outTotalFasilitas").textContent = formatRupiah(TotalHargaFasilitas);
+        document.getElementById("outPajak").textContent = persen[6].persen * 100 + "% x " + formatRupiah(totalHargaDiskon);
+        document.getElementById("outHargaPajak").textContent = formatRupiah(pajak);
+        document.getElementById("outAdmin").textContent = formatRupiah(daftarHarga[7].harga);
+        document.getElementById("outPersenAdmin").textContent = AdminPembayaran * 100 + "%";
+        document.getElementById("outBiayaTransaksi").textContent = formatRupiah(hargaBiayaTransaksi);
+        document.getElementById("outTotalHargaDiskon").textContent = formatRupiah(totalHargaDiskon);
+        document.getElementById("outTotalBayar").textContent = formatRupiah(hargaAkhir);
+             
+        dataSementara = {  
+          id: Date.now(),
+          kode: noTransaksi,
+          tanggal: tanggalKunjungan,
+          nama: nama,
+          noTelepon: telepon,
+          qtyDewasa: TiketDewasa,
+          qtyAnak: TiketAnak,
+          qtyLansia: TiketLansia,
+          totalTiket: totalTiket,
+          hargaAkhir: hargaAkhir,
+          metodeBayar: metodeBayar || "-"
+        };
+      }
 
-          if (dataTampil.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data transaksi${filterFormatted ? " pada tanggal " + filterFormatted : ""}.</td></tr>`;
-            return;
-          }
+      function simpanTransaksi() {
+        dataUtama.push(dataSementara);         
 
-          dataTampil.forEach((trx, index) => {
+        nomorUrut += 1;
+        dataSementara = {};
+        
+        resetForm();
+        document.getElementById("no_tiket").value = `WB-${String(nomorUrut).padStart(3, "0")}`;
+        renderTabelTransaksi();
+        console.log(dataUtama);
+      }
+
+      function hitungKembalian() {
+        let bayar = Number(document.getElementById("uangBayar").value);
+        let kembalian = bayar - totalAkhirGlobal;
+        let outKembalian = document.getElementById("outKembalian");
+
+        if (bayar === 0) {
+          outKembalian.textContent = "Rp0";
+          outKembalian.style.color = "black";
+        } else if (kembalian < 0) {
+          outKembalian.textContent = "Uang kurang " + formatRupiah(Math.abs(kembalian));
+          outKembalian.style.color = "red";
+        } else {
+          outKembalian.textContent = formatRupiah(kembalian);
+          outKembalian.style.color = "green";
+        }
+      }
+
+      function renderTabelTransaksi() {
+        const tbody = document.getElementById("tabelTransaksiBody");
+        const filterTgl = document.getElementById("filterTanggal").value;
+        tbody.innerHTML = "";
+        let filterFormatted = "";
+        if (filterTgl) {
+          const [yyyy, mm, dd] = filterTgl.split("-");
+          filterFormatted = `${dd}/${mm}/${yyyy}`;
+        }
+
+        const dataTampil = filterTgl ? dataUtama.filter(item => item.tanggal === filterFormatted) : dataUtama;
+
+        if (dataTampil.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">Belum ada data transaksi${filterFormatted ? " pada tanggal " + filterFormatted : ""}.</td></tr>`;
+          return;
+        }
+
+        dataTampil.forEach((trx, index) => {
           const tr = document.createElement("tr");
-            tr.innerHTML = `
-              <td>${index + 1}</td>
-              <td><strong>${trx.kode}</strong></td>
-              <td>${trx.tanggal}</td>
-              <td>${trx.nama}</td>
-              <td>${trx.noTelepon}</td>
-              <td>${trx.totalTiket} Tiket (D:${trx.qtyDewasa}, A:${trx.qtyAnak}, L:${trx.qtyLansia})</td>
-              <td>${trx.metodeBayar}</td>
-              <td><strong>${formatRupiah(trx.hargaAkhir)}</strong></td>
-              <td>
-              <button type="button" class="btn-info" onclick="lihatStrukById('${trx.id}')">Struk</button>
+          tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td><strong>${trx.kode}</strong></td>
+            <td>${trx.tanggal}</td>
+            <td>${trx.nama}</td>
+            <td>${trx.noTelepon}</td>
+            <td>${trx.totalTiket} Tiket (D:${trx.qtyDewasa}, A:${trx.qtyAnak}, L:${trx.qtyLansia})</td>
+            <td>${trx.metodeBayar}</td>
+            <td><strong>${formatRupiah(trx.hargaAkhir)}</strong></td>
+            <td>
               <button type="button" class="btn-danger" onclick="hapusTransaksi('${trx.id}')">Batalkan</button>
-              </td>
-            `;
-            tbody.appendChild(tr);
-          });
-        }
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
 
-        function getTanggalInput() {
-          let tglVal = document.getElementById("tanggal").value; // format: YYYY-MM-DD
-          if (!tglVal) return "";
-          const [yyyy, mm, dd] = tglVal.split("-");
-          return `${dd}/${mm}/${yyyy}`;
-        }        
+      function getTanggalInput() {
+        let tglVal = document.getElementById("tanggal").value;
+        if (!tglVal) return "";
+        const [yyyy, mm, dd] = tglVal.split("-");
+        return `${dd}/${mm}/${yyyy}`;
+      }        
 
-        function lihatStrukById(id) {
-          let trx = dataUtama.find(item => item.id == id);
-          if (trx) {
-            cetakStruk(trx);
-          }
-        }        
+      function resetForm() {
+        document.querySelector(".struk").style.display = "none";
+        document.querySelector(".UangBayar").style.display = "none";
+        document.getElementById("tanggal").value = "";
+        document.getElementById("nama").value = "";
+        document.getElementById("telepon").value = "";
+        document.getElementById("jumlah_dewasa").value = "";
+        document.getElementById("jumlah_anak").value = "";
+        document.getElementById("jumlah_lansia").value = "";
+        document.getElementById("member").checked = false;
+        document.getElementById("non-member").checked = false;
+        document.getElementById("jumlah_locker").value = "";
+        document.getElementById("jumlah_ban").value = "";
+        document.getElementById("jumlah_makan").value = "";
+        document.getElementById("jumlah_gazebo").value = "";
+        document.getElementById("kode_promo").value = "";
+        document.getElementById("metode_pembayaran").selectedIndex = 0;
+        document.getElementById("uangBayar").value = "";
+        document.getElementById("outKembalian").textContent = "Rp0";
+      }
 
-        function buatDataStruk(d) {
-          let uangTunai = d.metode === "tunai" ? d.uangTunai : d.hargaAkhir;
-          let nilaiKembalian = uangTunai - d.hargaAkhir;
-          if (nilaiKembalian < 0) nilaiKembalian = 0;
+      function resetFilterTanggal() {
+        document.getElementById("filterTanggal").value = "";
+        renderTabelTransaksi();
+      }
 
-            let struk = "";
-            struk += INIT;
-            struk += ALIGN_CENTER + BOLD_ON;
-            struk += "WATERBOOM\n";
-            struk += BOLD_OFF;
-            struk += "Jl. Raya Sidoarjo No. 32\n";
-            struk += "================================\n";
-
-            struk += ALIGN_LEFT;
-            struk += "No  : " + d.kode + "\n";
-            struk += "Tgl : " + d.tanggal + " " + d.jam + "\n";
-            struk += "Pengunjung : " + d.nama + "\n";
-            struk += "Telp : " + d.noTelepon + "\n";
-            struk += "Member : " + d.memberStruk + "\n";
-            struk += "--------------------------------\n";
-
-            struk += formatBaris("Total Tiket: ", d.totalTiket);
-            struk += "Rincian:\n";
-            if (d.qtyDewasa > 0) {
-                struk += formatBaris(d.qtyDewasa + " x " + d.hargaDewasa, d.TotalDewasa);
-            }
-            if (d.qtyAnak > 0) {
-                struk += formatBaris(d.qtyAnak + " x " + d.hargaAnak, d.TotalAnak);
-            }
-            if (d.qtyLansia > 0) {
-                struk += formatBaris(d.qtyLansia + " x " + d.hargaLansia, d.TotalLansia);
-            }
-            
-            struk += "--------------------------------\n";
-            struk += BOLD_ON;
-            struk += formatBaris("TOTAL", formatRupiah(d.totalHarga));
-            struk += BOLD_OFF;
-            if(d.totalFasilitas > 0){
-              struk += "--------------------------------\n";
-              struk += formatBaris("Total Fasilitas: ", d.totalFasilitas);
-              struk += "Rincian:\n";
-              if (d.qtyLoker > 0) {
-                struk += formatBaris(d.qtyLoker + " x " + d.hargaLoker, d.totalLoker);
-              }
-              if (d.qtyBan > 0) {
-                struk += formatBaris(d.qtyBan + " x " + d.hargaBan, d.totalBan);
-              }
-              if (d.qtyMakan > 0) {
-                struk += formatBaris(d.qtyMakan + " x " + d.hargaMakan, d.totalMakan);
-              }
-              if (d.qtyGazebo > 0) {
-                struk += formatBaris(d.qtyGazebo + " x " + d.hargaGazebo, d.totalGazebo);
-              }
-            
-            
-            
-              struk += "--------------------------------\n";
-              struk += BOLD_ON;
-              struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas));
-              struk += BOLD_OFF;
-              struk += "--------------------------------\n";
-              struk += formatBaris("TOTAL", formatRupiah(d.totalHargaFasilitas+d.totalHarga));
-            }
-            struk += formatBaris("Disc", "- " + formatRupiah(d.hargaDiskon));            
-            struk += formatBaris("PPN 10%", formatRupiah(d.pajak));
-            struk += BOLD_ON;
-            struk += formatBaris("TOTAL AKHIR", formatRupiah(d.hargaAkhir));
-            struk += BOLD_OFF;
-            struk += formatBaris("TUNAI", formatRupiah(uangTunai));
-            struk += formatBaris("KEMBALI", formatRupiah(nilaiKembalian));
-            struk += "================================\n";
-
-            struk += ALIGN_CENTER;
-            struk += "Terima Kasih\n";
-            struk += "Silahkan Datang Lagi\n\n";
-            struk += CUT;
-
-            return struk;
-        }
-
-        async function cetakStruk(trx) {
-            const rawData = buatDataStruk(trx);
-            if (isAndroid()) {
-                const base64Data = btoa(unescape(encodeURIComponent(rawData)));
-                window.location.href = "rawbt:base64," + base64Data;
-            } else {
-                await kirimKeWebBluetooth(rawData);
-            }
-        }
-        async function kirimKeWebBluetooth(rawData) {
-          try {
-            const device = await navigator.bluetooth.requestDevice({
-              acceptAllDevices: true,
-              optionalServices: ["000018f0-0000-1000-8000-00805f9b34fb"]
-            });
-
-            const server = await device.gatt.connect();
-            const service = await server.getPrimaryService("000018f0-0000-1000-8000-00805f9b34fb");
-            const characteristic = await service.getCharacteristic("00002af1-0000-1000-8000-00805f9b34fb");
-
-            const encoder = new TextEncoder();
-            const data = encoder.encode(rawData);
-
-            for (let i = 0; i < data.length; i += 20) {
-              await characteristic.writeValue(data.slice(i, i + 20));
-            }
-          } catch (err) {
-            alert("Gagal cetak Bluetooth: " + err.message);
-          }
-        }
-
-        function formatBaris(kiri, kanan, lebar = 32) {
-            const teksKiri = String(kiri);
-            const teksKanan = String(kanan);
-            const spasi = lebar - teksKiri.length - teksKanan.length;
-            return teksKiri + " ".repeat(spasi > 0 ? spasi : 1) + teksKanan + "\n";
-        }
-
-        function resetForm() {
-            document.querySelector(".struk").style.display = "none";
-            document.querySelector(".UangBayar").style.display = "none";
-            document.getElementById("tanggal").value = "";
-            document.getElementById("nama").value = "";
-            document.getElementById("telepon").value = "";
-            document.getElementById("jumlah_dewasa").value = "";
-            document.getElementById("jumlah_anak").value = "";
-            document.getElementById("jumlah_lansia").value = "";
-            document.getElementById("member").checked = false;
-            document.getElementById("non-member").checked = false;
-            document.getElementById("jumlah_locker").value = "";
-            document.getElementById("jumlah_ban").value = "";
-            document.getElementById("jumlah_makan").value = "";
-            document.getElementById("jumlah_gazebo").value = "";
-            document.getElementById("kode_promo").value = "";
-            document.getElementById("metode_pembayaran").selectedIndex = 0;
-            document.getElementById("uangBayar").value = "";
-            document.getElementById("outKembalian").textContent = "Rp0";
-        }
-
-        function resetFilterTanggal() {
-          document.getElementById("filterTanggal").value = "";
+      function hapusTransaksi(id) {
+        const index = dataUtama.findIndex(item => item.id == id);
+        if (index !== -1) {            
+          dataUtama.splice(index, 1);
           renderTabelTransaksi();
         }
-
-        function hapusTransaksi(id) {
-          const index = dataUtama.findIndex(item => item.id == id);
-          if (index !== -1) {            
-            dataUtama.splice(index, 1);
-            renderTabelTransaksi();
-          }
-        }
+      }
     </script>
   </body>
 </html>
